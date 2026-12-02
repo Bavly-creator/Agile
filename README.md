@@ -2,8 +2,6 @@
 
 FocusPulse is a student-first workspace for managing courses, assignments, study plans, focus sessions, notes, and academic progress. The frontend uses HTML, CSS, and vanilla JavaScript. Pulse AI is an optional tool.
 
-**Live frontend:** [https://bavly-creator.github.io/Agile-wep/](https://bavly-creator.github.io/Agile-wep/)
-
 > GitHub Pages serves the static frontend only. Account and AI features need the Node.js server and its external services deployed separately; they are not provided by the Pages site itself.
 
 ## Features
@@ -17,18 +15,30 @@ FocusPulse is a student-first workspace for managing courses, assignments, study
 - Forest, Sage, and Cream light and dark themes, responsive layouts, gentle background motion, and reduced-motion support.
 - Optional Pulse AI using the existing Gemini server integration.
 
+## Project structure
+
+The static frontend is organized from the repository root:
+
+- HTML pages: `index.html`, `login.html`, `register.html`, `verify-email.html`, `reset-password.html`, `dashboard.html`, `timer.html`, and the other feature pages.
+- Stylesheets: `css/`
+- JavaScript: `js/`
+- Coursework and supporting material: `week4/`, `week5/`, `lab6/`, and `docs/` (where present).
+
+Keep all page files at the root and place shared styles and scripts in the root `css/` and `js/` folders.
+
 ## Run locally
 
 ### Guest workspace
 
-1. Serve the `FocusPulse` folder using a local static server, such as the VS Code Live Server extension.
-2. Open `index.html` from that server and choose **Continue as Guest**.
+1. Open the repository root folder in VS Code.
+2. Start Live Server from the root `index.html` file (not from a nested folder).
+3. Choose **Continue as Guest** on the landing page.
 
 Guest academic data is stored in this browser only. It does not sync automatically and may be lost if browser data is cleared.
 
 ### Account and AI services
 
-The backend is **not included in this checkout**: there is no `package.json`, Node server entry point, `.env.example`, or server data directory. Consequently, `npm install` and `npm start` cannot be run from this folder, and the account and AI endpoints are unavailable unless you pair this frontend with a separately deployed compatible backend.
+The backend is **not included in this checkout**: there is no `package.json`, Node server entry point, `.env.example`, or server data directory. Consequently, `npm install` and `npm start` cannot be run from the repository root, and the account and AI endpoints are unavailable unless you pair this frontend with a separately deployed compatible backend.
 
 The frontend expects same-origin API routes under `/api`:
 
