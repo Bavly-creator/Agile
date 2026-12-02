@@ -22,7 +22,7 @@ The static frontend is organized from the repository root:
 - HTML pages: `index.html`, `login.html`, `register.html`, `verify-email.html`, `reset-password.html`, `dashboard.html`, `timer.html`, and the other feature pages.
 - Stylesheets: `css/`
 - JavaScript: `js/`
-- Coursework and supporting material: `week4/`, `week5/`, `lab6/`, and `docs/` (where present).
+- Supporting coursework material currently included on this branch: `week4/`.
 
 Keep all page files at the root and place shared styles and scripts in the root `css/` and `js/` folders.
 
