@@ -4,6 +4,11 @@
  */
 
 const Utils = {
+  // Make user-entered text safe to put inside an HTML template (names, notes, titles).
+  escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  },
+
   // --------------------------------------------------------------------------
   // 1. Web Audio API Synthesizer (Zero External Audio Files Required)
   // --------------------------------------------------------------------------
@@ -175,6 +180,29 @@ const Utils = {
     return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
   },
 
+  // Returns a version of a course colour that stays visible on both light and dark cards
+  // (about 3:1 against each). Very dark colours are mixed with white, very light ones with black.
+  // The saved course colour is never changed; this is only for drawing it.
+  visibleAccent(hex, fallback = '#7F9A74') {
+    if (typeof hex !== 'string' || !/^#[\da-f]{6}$/i.test(hex)) hex = fallback;
+    const toRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const lum = rgb => {
+      const [r, g, b] = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const MIN = 0.19, MAX = 0.30;
+    const base = toRgb(hex);
+    let rgb = base;
+    const target = lum(base) < MIN ? 255 : lum(base) > MAX ? 0 : null;
+    if (target === null) return hex;
+    for (let t = 0.05; t <= 1; t += 0.05) {
+      rgb = base.map(v => Math.round(v + (target - v) * t));
+      const L = lum(rgb);
+      if (L >= MIN && L <= MAX) break;
+    }
+    return '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
+  },
+
   // Returns array of 7 local date strings for current Monday through Sunday
   getCurrentWeekDates() {
     const now = new Date();
@@ -316,6 +344,8 @@ const Utils = {
 
   closeModal(modalId) {
     const modal = document.getElementById(modalId);
+    // A dialog marked busy (for example while a file uploads) stays open until the work finishes.
+    if (modal?.dataset.busy === 'true') return;
     if (modal) {
       modal.classList.remove('active');
       modal.removeAttribute('aria-modal');
@@ -325,3 +355,9 @@ const Utils = {
     }
   }
 };
+
+// Expose on window: other scripts check window.Utils, and a top-level const is never a window property.
+window.Utils = Utils;
+
+// Allow unit tests (Node/Jest) to import this module; browsers ignore this.
+if (typeof module !== "undefined" && module.exports) { module.exports = Utils; }
