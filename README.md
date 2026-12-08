@@ -22,7 +22,8 @@ The static frontend is organized from the repository root:
 - HTML pages: `index.html`, `login.html`, `register.html`, `verify-email.html`, `reset-password.html`, `dashboard.html`, `timer.html`, and the other feature pages.
 - Stylesheets: `css/`
 - JavaScript: `js/`
-- Supporting coursework material currently included on this branch: `week4/`.
+- Supporting coursework material on `main`: `week4/` and `week5/`.
+- Lab 6 is kept separately on the dedicated `lab6` branch, including its source code, tests, Gherkin scenarios, reports, and evidence. It is intentionally not part of `main`.
 
 Keep all page files at the root and place shared styles and scripts in the root `css/` and `js/` folders.
 
