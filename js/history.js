@@ -71,6 +71,3 @@ const History = {
     };
   }
 };
-
-// Allow unit tests (Node/Jest) to import this module; browsers ignore this.
-if (typeof module !== "undefined" && module.exports) { module.exports = History; }
