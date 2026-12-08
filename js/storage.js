@@ -118,6 +118,43 @@ const Storage = {
     ]);
   },
 
+  // Everything that belongs to the signed-in account, and nothing from other accounts on this device.
+  // Used by both "Export my data" buttons (Settings and Profile).
+  exportUserData() {
+    const userId = this.getCurrentUserId();
+    const own = (key, fallback) => {
+      const map = this.getData(key, {});
+      return map && typeof map === 'object' && !Array.isArray(map) && userId in map ? map[userId] : fallback;
+    };
+    const groups = this.getData(STORAGE_KEYS.GROUPS, []);
+    return {
+      exportedAt: new Date().toISOString(),
+      courses: this.getUserItems(STORAGE_KEYS.COURSES),
+      sessions: this.getUserItems(STORAGE_KEYS.SESSIONS),
+      tasks: this.getUserItems(STORAGE_KEYS.TASKS),
+      plannerEvents: this.getUserItems(STORAGE_KEYS.PLANNER_EVENTS),
+      exams: this.getUserItems(STORAGE_KEYS.EXAMS),
+      notes: this.getUserItems(STORAGE_KEYS.NOTES),
+      badges: this.getUserItems(STORAGE_KEYS.BADGES),
+      distractions: this.getUserItems(STORAGE_KEYS.DISTRACTIONS),
+      groups: Array.isArray(groups) ? groups.filter(group => group?.members?.some(member => member.id === userId)) : [],
+      goals: own(STORAGE_KEYS.GOALS, {}),
+      availability: own(STORAGE_KEYS.STUDY_AVAILABILITY, {}),
+      preferences: this.getData(STORAGE_KEYS.PREFERENCES, {})
+    };
+  },
+
+  downloadUserData(fileName = 'focuspulse-data-backup.json') {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(this.exportUserData(), null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  },
+
   getActiveTimer() {
     const stored = this.getData(STORAGE_KEYS.ACTIVE_TIMER, null);
     if (!stored || typeof stored !== 'object') return null;
@@ -351,3 +388,6 @@ const Storage = {
 
 // Initialize seed data automatically on load
 Storage.initLocalData();
+
+// Allow unit tests (Node/Jest) to import this module; browsers ignore this.
+if (typeof module !== "undefined" && module.exports) { module.exports = { Storage, STORAGE_KEYS }; }
