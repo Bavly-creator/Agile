@@ -1,0 +1,12 @@
+
+node_modules/
+coverage/
+server/node_modules/
+server/data/
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
