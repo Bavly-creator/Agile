@@ -1,4 +1,0 @@
-SUPPLIED ARCHIVE OUTPUT
-
-..........                                                               [100%]
-10 passed in 0.02s
