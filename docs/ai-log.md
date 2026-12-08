@@ -1,0 +1,22 @@
+# AI Use Log — FocusPulse
+
+This log records AI assistance used during project work. Team members should add entries when AI materially contributes to code, tests, documentation, or design. AI output must be reviewed and verified by a team member before use.
+
+## Entries
+
+| Date | Task | AI assistance | Human review / verification | Result |
+|---|---|---|---|---|
+| 2026-12-08 | Evaluation-readiness planning | Helped identify missing repository documentation and propose templates for the Definition of Done, Sprint 4 retrospective, and user-feedback record. | Compared proposed file paths with the current `Bavly-creator/Agile` repository. Templates explicitly leave team-specific facts blank. | Documentation templates prepared; team must complete and approve them. |
+
+## Team rules for AI use
+
+- Treat AI-generated code, tests, and documentation as suggestions, not verified facts.
+- Review generated code and understand it before committing or presenting it.
+- Run relevant tests and checks; record actual results rather than assumed results.
+- Never enter passwords, API keys, private student data, or other secrets into AI tools.
+- Do not fabricate user feedback, retrospective outcomes, Jira work, test results, or deployment status.
+- Disclose meaningful AI assistance in this log and follow the course's AI-use rules.
+
+## Add future entries
+
+Add a row for each substantial AI-assisted task, including the prompt/task summary, what the team changed, and how the result was verified.
