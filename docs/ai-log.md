@@ -8,6 +8,9 @@ This log records AI assistance used during project work. Team members should add
 |---|---|---|---|---|
 | 2026-12-08 | Evaluation-readiness planning | Helped identify missing repository documentation and propose templates for the Definition of Done, Sprint 4 retrospective, and user-feedback record. | Compared proposed file paths with the current `Bavly-creator/Agile` repository. Templates explicitly leave team-specific facts blank. | Documentation templates prepared; team must complete and approve them. |
 
+
+| 2026-12-08 | Move FocusPulse engineering checks into the submission repository | Migrated the existing Jest unit tests, Cucumber Gherkin tests, ESLint setup, CI workflow, and required app/server modules from `Bavly-creator/Agile-wep` into `Bavly-creator/Agile`. | Reviewed the source files and compared the destination paths. GitHub Actions exposed two ESLint unused-variable errors (`Insights`, `Timer`), which were added to the browser-module allowlist. The updated workflow still needs a fresh full run. | Migration committed to PR #10; CI verification pending. |
+
 ## Team rules for AI use
 
 - Treat AI-generated code, tests, and documentation as suggestions, not verified facts.
