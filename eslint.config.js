@@ -67,7 +67,7 @@ module.exports = [
       "no-unused-vars": ["error", {
         args: "none",
         caughtErrors: "none",
-        varsIgnorePattern: "^(SmartPlanner|TasksPage|Auth|CourseDetails|Dashboard|Distractions|NotesPage|PlannerPage|now|titleEl|isGoalMetYesterday|prevDate|password|passwordHash|passwordSalt|passwordIterations)$"
+        varsIgnorePattern: "^(SmartPlanner|TasksPage|Auth|CourseDetails|Dashboard|Distractions|NotesPage|PlannerPage|Insights|Timer|now|titleEl|isGoalMetYesterday|prevDate|password|passwordHash|passwordSalt|passwordIterations)$"
       }]
     }
   },
