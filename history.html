@@ -180,6 +180,7 @@
   <script src="js/auth.js"></script>
   <script src="js/courses.js"></script>
   <script src="js/history.js"></script>
+  <script src="js/goals.js"></script>
   <script src="js/streaks.js"></script>
   <script src="js/app.js"></script>
   <script>
@@ -189,7 +190,7 @@
       const select = document.getElementById('historyCourseFilter');
       const courses = Courses.getAll();
       select.innerHTML = `<option value="all">All Courses</option>` + courses.map(c => `
-        <option value="${c.id}">${c.name}</option>
+        <option value="${Utils.escapeHtml(c.id)}">${Utils.escapeHtml(c.name)}</option>
       `).join('');
     }
 
@@ -220,13 +221,13 @@
               <div style="font-size: 0.78rem; color: var(--text-muted);">${timeFormatted}</div>
             </td>
             <td>
-              <span style="font-weight: 600;">${s.courseName || 'General Study'}</span>
+              <span style="font-weight: 600;">${Utils.escapeHtml(s.courseName || 'General Study')}</span>
             </td>
             <td>
               <strong>${isCompleted ? s.durationMinutes + ' min' : '0 min'}</strong>
             </td>
             <td>${badge}</td>
-            <td style="color: var(--text-secondary);">${s.notes || '—'}</td>
+            <td style="color: var(--text-secondary);">${Utils.escapeHtml(s.notes || '—')}</td>
           </tr>
         `;
       }).join('');

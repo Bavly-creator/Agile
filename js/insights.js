@@ -5,6 +5,56 @@
  */
 
 const Insights = {
+  // Charts drawn so far, so they can be redrawn when the theme changes
+  _drawn: {},
+
+  // Canvas colours taken from the active theme, so chart text stays readable in light and dark
+  themeColors() {
+    const css = getComputedStyle(document.documentElement);
+    const v = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fallback;
+    return {
+      text: v('--text-primary', '#252D27'),
+      muted: v('--text-muted', '#5A665D'),
+      grid: v('--border-color', '#DFE3DA'),
+      track: v('--bg-tertiary', '#E8EDE5')
+    };
+  },
+
+  watchTheme() {
+    if (this._themeObserver) return;
+    this._themeObserver = new MutationObserver(() => {
+      Object.entries(this._drawn).forEach(([id, method]) => this[method](id));
+    });
+    this._themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  },
+
+  // Shared setup for every chart: remembers it for theme redraws, redraws it when its size
+  // changes, and returns false while the canvas has no usable size (for example in a hidden
+  // tab), so nothing is drawn with a negative radius. It is drawn as soon as it gets a size.
+  prepareCanvas(canvas, method) {
+    this._drawn[canvas.id] = method;
+    this.watchTheme();
+    if (!this._sizeObserver && window.ResizeObserver) {
+      this._sizes = {};
+      this._sizeObserver = new ResizeObserver(entries => {
+        entries.forEach(entry => {
+          const { width, height } = entry.contentRect;
+          const last = this._sizes[entry.target.id];
+          if (last && Math.abs(last.w - width) < 1 && Math.abs(last.h - height) < 1) return;
+          const m = this._drawn[entry.target.id];
+          if (m) this[m](entry.target.id);
+        });
+      });
+    }
+    if (this._sizeObserver && !canvas.dataset.sizeWatched) {
+      canvas.dataset.sizeWatched = 'true';
+      this._sizeObserver.observe(canvas);
+    }
+    const rect = canvas.getBoundingClientRect();
+    if (this._sizes) this._sizes[canvas.id] = { w: rect.width, h: rect.height };
+    return rect.width >= 80 && rect.height >= 80;
+  },
+
   // Calculate daily totals for current week (Monday through Sunday)
   getWeeklyData() {
     const user = Storage.getCurrentUser();
@@ -39,7 +89,8 @@ const Insights = {
   // S17: Render Weekly Bar Chart on HTML5 Canvas
   renderWeeklyBarChart(canvasId) {
     const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
+    if (!canvas || !this.prepareCanvas(canvas, 'renderWeeklyBarChart')) return;
+    const colors = this.themeColors();
 
     const ctx = canvas.getContext('2d');
     const dpr = window.devicePixelRatio || 1;
@@ -61,9 +112,9 @@ const Insights = {
     const chartHeight = height - padding.top - padding.bottom;
 
     // Draw horizontal grid lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+    ctx.strokeStyle = colors.grid;
     ctx.lineWidth = 1;
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = colors.muted;
     ctx.font = '11px -apple-system, sans-serif';
     ctx.textAlign = 'right';
 
@@ -95,7 +146,7 @@ const Insights = {
       grad.addColorStop(0, '#a855f7');
       grad.addColorStop(1, '#06b6d4');
 
-      ctx.fillStyle = val > 0 ? grad : 'rgba(255, 255, 255, 0.04)';
+      ctx.fillStyle = val > 0 ? grad : colors.track;
 
       // Draw rounded top bar
       const radius = 6;
@@ -111,14 +162,14 @@ const Insights = {
 
       // Top Glow cap if val > 0
       if (val > 0) {
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = colors.text;
         ctx.font = 'bold 11px -apple-system, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(`${val}m`, x + barWidth / 2, y - 6);
       }
 
       // Day label
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = colors.muted;
       ctx.font = '12px -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(data.labels[i], x + barWidth / 2, height - 12);
@@ -128,7 +179,8 @@ const Insights = {
   // S17: Render Course Distribution Donut Chart
   renderCourseDonutChart(canvasId) {
     const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
+    if (!canvas || !this.prepareCanvas(canvas, 'renderCourseDonutChart')) return;
+    const colors = this.themeColors();
 
     const ctx = canvas.getContext('2d');
     const dpr = window.devicePixelRatio || 1;
@@ -165,7 +217,7 @@ const Insights = {
       ctx.beginPath();
       ctx.arc(centerX, centerY, outerRadius, 0, Math.PI * 2);
       ctx.arc(centerX, centerY, innerRadius, Math.PI * 2, 0, true);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.fillStyle = colors.track;
       ctx.fill();
       return;
     }
@@ -177,19 +229,22 @@ const Insights = {
       ctx.arc(centerX, centerY, outerRadius, startAngle, startAngle + sliceAngle);
       ctx.arc(centerX, centerY, innerRadius, startAngle + sliceAngle, startAngle, true);
       ctx.closePath();
-      ctx.fillStyle = c.color;
+      ctx.fillStyle = Utils.visibleAccent(c.color);
       ctx.fill();
       startAngle += sliceAngle;
     });
 
     // Center text
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = colors.text;
     ctx.font = 'bold 20px -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(`${totalMinutes}m`, centerX, centerY + 2);
 
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = colors.muted;
     ctx.font = '11px -apple-system, sans-serif';
     ctx.fillText('TOTAL FOCUS', centerX, centerY + 20);
   }
 };
+
+// Expose on window: other scripts check window.Insights, and a top-level const is never a window property.
+window.Insights = Insights;

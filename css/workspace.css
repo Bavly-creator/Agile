@@ -16,13 +16,15 @@ body::before { background: radial-gradient(circle at 85% 10%, rgba(141, 177, 144
 .workspace-header p { color:color-mix(in srgb, var(--ink) 65%, transparent); margin-top:.35rem; }
 .workspace-actions { display:flex; gap:.6rem; flex-wrap:wrap; }
 .paper-card { background:color-mix(in srgb, var(--paper) 94%, white); border:1px solid var(--line); border-radius:16px; padding:1.25rem; box-shadow:0 8px 30px rgba(46,67,51,.07); }
-.workspace-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:1rem; }
+.workspace-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem; }
 .span-12 { grid-column:span 12; } .span-8 { grid-column:span 8; } .span-6 { grid-column:span 6; } .span-4 { grid-column:span 4; }
 .workspace-toolbar { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem; }
 .workspace-toolbar input, .workspace-toolbar select, .workspace-form input, .workspace-form select, .workspace-form textarea { background:transparent; border:1px solid var(--line); border-radius:9px; padding:.7rem .8rem; color:var(--ink); width:100%; }
 .workspace-toolbar input { max-width:300px; }
 .workspace-form { display:grid; gap:.8rem; } .workspace-form label { font-size:.82rem; font-weight:700; color:var(--sage); }
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:.8rem; }
+.workspace-form label, .workspace-form fieldset { min-width:0; }
+@media(max-width:1100px){ .workspace-grid > .span-4, .workspace-grid > .span-8 { grid-column:span 12; } }
 .sage-btn { border:1px solid var(--sage); color:var(--sage); border-radius:9px; padding:.65rem 1rem; font-weight:700; background:transparent; }
 .sage-btn.primary { background:var(--sage); color:#fff; } .sage-btn:hover { filter:brightness(.96); transform:translateY(-1px); }
 .item-list { display:grid; gap:.65rem; } .workspace-item { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; padding:.9rem; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb, var(--paper) 95%, var(--sage-soft)); }

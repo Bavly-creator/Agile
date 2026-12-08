@@ -168,29 +168,29 @@
           </div>
 
           <!-- Productivity Summary Cards -->
-          <div class="card" style="grid-column: span 12;">
+          <div class="card" style="grid-column: 1 / -1;">
             <div class="card-header">
               <div class="card-title">
                 <span>⚡</span> Velocity & Completion Metrics
               </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; text-align: center;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1.5rem; text-align: center;">
               <div style="padding: 1.25rem; background: var(--bg-tertiary); border-radius: var(--radius-md);">
                 <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Completed Pomodoros</div>
-                <div id="metricCompletedSessions" style="font-size: 2rem; font-weight: 700; color: var(--accent-mint); margin: 0.25rem 0;">0</div>
+                <div id="metricCompletedSessions" style="font-size: 2rem; font-weight: 700; color: var(--ink-sage); margin: 0.25rem 0;">0</div>
                 <div style="font-size: 0.78rem; color: var(--text-secondary);">25-min full focus slices</div>
               </div>
 
               <div style="padding: 1.25rem; background: var(--bg-tertiary); border-radius: var(--radius-md);">
                 <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Daily Average</div>
-                <div id="metricDailyAverage" style="font-size: 2rem; font-weight: 700; color: var(--accent-cyan); margin: 0.25rem 0;">0m</div>
+                <div id="metricDailyAverage" style="font-size: 2rem; font-weight: 700; color: var(--ink-sage); margin: 0.25rem 0;">0m</div>
                 <div style="font-size: 0.78rem; color: var(--text-secondary);">Across current 7-day week</div>
               </div>
 
               <div style="padding: 1.25rem; background: var(--bg-tertiary); border-radius: var(--radius-md);">
                 <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Interrupted Rate (S04)</div>
-                <div id="metricInterruptedRate" style="font-size: 2rem; font-weight: 700; color: var(--accent-rose); margin: 0.25rem 0;">0%</div>
+                <div id="metricInterruptedRate" style="font-size: 2rem; font-weight: 700; color: var(--ink-rose); margin: 0.25rem 0;">0%</div>
                 <div style="font-size: 0.78rem; color: var(--text-secondary);">Cancelled before 25 min</div>
               </div>
             </div>
@@ -205,6 +205,7 @@
   <script src="js/auth.js"></script>
   <script src="js/courses.js"></script>
   <script src="js/history.js"></script>
+  <script src="js/goals.js"></script>
   <script src="js/streaks.js"></script>
   <script src="js/insights.js"></script>
   <script src="js/app.js"></script>
