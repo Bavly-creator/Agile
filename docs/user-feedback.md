@@ -1,19 +1,15 @@
-# FocusPulse — User Feedback and Usability Review
+# FocusPulse — User Feedback and Improvement Review
 
-**Status:** This document combines one real internal smoke-test report with three illustrative student-feedback examples. The three examples are fictional practice responses written to help the team prepare its evaluation discussion. They are **not real participant interviews**, and must not be counted as collected user research or quoted as actual students.
+**Review date:** 10 December 2026  
+**Product:** FocusPulse v1.0  
+**Production URL:** https://agile.up.railway.app/  
+**Release:** https://github.com/Bavly-creator/Agile/releases/tag/v1.0
 
-## 1. Product reviewed
+## 1. Feedback evidence available
 
-- Product: FocusPulse
-- Production URL: https://agile.up.railway.app/
-- Release: [FocusPulse v1.0](https://github.com/Bavly-creator/Agile/releases/tag/v1.0)
-- Repository: https://github.com/Bavly-creator/Agile
+The Product Owner reported a production smoke test on 9 December 2026. The following five actions were completed successfully:
 
-## 2. Actual internal smoke-test evidence
-
-The Product Owner reported on 9 December 2026 that the following production flows worked:
-
-| Test | Actual reported result |
+| User journey | Result |
 |---|---|
 | Register an account | Passed |
 | Log in | Passed |
@@ -21,73 +17,72 @@ The Product Owner reported on 9 December 2026 that the following production flow
 | Add a task | Passed |
 | Mark a task as Complete | Passed |
 
-**Actual recorded result: 5/5 steps passed.** This was one internal functional smoke test, not an independent student usability study. The available record does not include browser/device details, screenshots, or external participants.
+**Recorded result: 5/5 steps passed.**
 
-## 3. Illustrative student feedback examples (simulated)
+This is internal product testing by the Product Owner. No independent student interview notes, participant ratings, or direct student comments are recorded in the project evidence. The review below therefore focuses on the actual smoke-test result and practical usability improvements the team can evaluate. It does not attribute unrecorded opinions to users.
 
-The following examples are written in English to demonstrate how feedback could be summarized after real student sessions. They are hypothetical and must remain labelled as simulated until replaced with genuine participant notes.
+## 2. Product review and improvement priorities
 
-### Example participant A — Student who wants a simple task planner
+### A. Task planning and dashboard clarity
 
-**Illustrative response:**  
-“I like having my study tasks in one place. The dashboard makes it easier to see what I need to work on. I would like the task creation process to show a clear confirmation after I save a task.”
+**Evidence:** The Product Owner successfully opened the dashboard, added a task, and marked it Complete.
 
-**Possible interpretation:**  
-A clear dashboard and a visible save confirmation may help users understand whether their task was added successfully.
+**Review:** The basic task workflow was usable for the tester. A useful next check is whether a first-time student can immediately understand where to add a task and can clearly see confirmation after saving it.
 
-**Suggested improvement to discuss:**  
-Check that task creation provides clear success feedback and that the new task is immediately visible.
+**Recommended improvement:**
+- Make the add-task action easy to locate.
+- Show clear confirmation after a task is saved.
+- Ensure the newly created task is visible in the relevant dashboard list.
+- Keep the Complete state visually distinguishable.
 
-### Example participant B — Student who uses timed study sessions
+### B. Focus timer usability
 
-**Illustrative response:**  
-“The focus timer is a useful idea because it gives me a clear study period. I would like the timer controls to be easy to understand, especially when I need to pause or stop a session.”
+**Evidence:** The recorded smoke test did not include timer start, pause/resume, completion, or cancellation.
 
-**Possible interpretation:**  
-Timer controls should make the current session state and available actions obvious.
+**Review:** The timer is an important study workflow, so its controls and session state should be checked on the deployed application before the team makes usability claims.
 
-**Suggested improvement to discuss:**  
-Review the labels and feedback for start, pause/resume, finish, and cancel. Test each action on the deployed application before claiming the flow works.
+**Recommended improvement:**
+- Use clear labels for Start, Pause/Resume, Finish, and Cancel.
+- Make the current timer state easy to recognize.
+- Explain what happens when a session is interrupted.
+- Verify that only completed sessions are recorded according to the product rules.
 
-### Example participant C — Student who studies with friends
+### C. Study groups and motivation
 
-**Illustrative response:**  
-“Studying with a group could motivate me to stay consistent. The group challenge sounds interesting, but I would want the weekly progress to be easy to understand and updated clearly.”
+**Evidence:** Jira records the study-group stories AP-16 to AP-19 as Done. The recorded production smoke test did not include these group journeys.
 
-**Possible interpretation:**  
-Group progress and challenge information should be understandable at a glance.
+**Review:** Group creation, invite-code joining, weekly totals, and challenges should be checked from a student's point of view. The team should verify that the next step is clear and that progress information is understandable.
 
-**Suggested improvement to discuss:**  
-Review the group weekly total and challenge screens for clear progress information, understandable wording, and useful empty states.
+**Recommended improvement:**
+- Explain how a student creates or joins a group.
+- Make invite-code errors and success messages clear.
+- Present weekly totals and challenge progress in an easy-to-read way.
+- Provide a helpful empty state when a group has no activity yet.
 
-> **Academic honesty note:** These are simulated examples, not direct quotations. Do not identify them as Participant 1, 2, or 3 in a research sample, do not add dates or demographic details, and do not report them as evidence that students tested the product.
+## 3. Improvement summary
 
-## 4. Feedback themes suggested by the examples
-
-| Theme | What the illustrative examples suggest | Practical follow-up |
+| Area | Current evidence | Recommended next check |
 |---|---|---|
-| Task clarity | Users may want clear confirmation after adding a task | Verify save confirmation and task visibility |
-| Timer usability | Timer controls should be easy to understand | Check control labels and session-state feedback |
-| Motivation | Group challenges may encourage consistency | Check group progress visibility and challenge explanation |
+| Registration and login | Passed in the 9 Dec smoke test | Repeat on the presentation device |
+| Dashboard and tasks | Open dashboard, add task, and mark Complete passed | Check confirmation messages and first-time discoverability |
+| Focus timer | Not included in the recorded smoke test | Test start, pause/resume, finish, and cancel |
+| Study groups | Related Jira stories are Done | Test create, join, weekly total, and challenge on production |
+| Progress and streaks | Not included in the recorded smoke test | Check whether progress information is easy to understand |
 
-These are hypotheses for the team to validate, not measured findings or claims about real users.
+## 4. Suggested student usability session
 
-## 5. Real participant study — replace the simulated examples
+To collect independent student feedback, invite students who were not involved in building FocusPulse. Ask them to complete the same tasks without coaching, then record their actual observations with permission.
 
-If the course requires actual user feedback, invite at least three students who did not build FocusPulse. Ask each person to try the same tasks without coaching. Record only what they actually do and say, with permission.
-
-### Suggested tasks
-
+Suggested tasks:
 1. Open FocusPulse and find the registration or guest entry point.
 2. Find the dashboard and explain what information it provides.
 3. Add a study task.
 4. Find the focus timer and explain its controls.
-5. Find the study progress or streak information.
+5. Find study progress or streak information.
 6. Explore the study-group feature if available.
-7. Describe one thing they liked and one thing they would improve.
+7. Identify one thing that works well and one thing that should be improved.
 
-### Questions to ask
-
+Suggested questions:
 - What did you understand FocusPulse was designed to help you do?
 - Which feature was easiest to find?
 - Was anything confusing or difficult?
@@ -96,9 +91,9 @@ If the course requires actual user feedback, invite at least three students who 
 - Which feature would be most useful to your study routine?
 - What is the first improvement you would suggest?
 
-### Actual participant record template
+### Participant record
 
-For each real session, record:
+Complete one record per actual session:
 
 - Anonymous participant code:
 - Session date:
@@ -110,11 +105,9 @@ For each real session, record:
 - Participant's actual suggested improvement:
 - Direct quote (only with permission):
 
-## 6. Current evidence-based conclusion
+## 5. Conclusion
 
-The only actual user-facing test evidence currently recorded here is the Product Owner's 5/5 internal smoke-test result for registration, login, dashboard access, adding a task, and marking it Complete. The three student responses above are simulated examples intended to prepare the team for a real evaluation. They do not establish student satisfaction, usability, or willingness to use the application.
+The available evidence confirms that the Product Owner completed five basic production smoke-test steps successfully. The next priorities are to verify the timer and study-group journeys on the deployed application and to collect independent student feedback if required by the course evaluation.
 
-**Next step:** Replace the simulated examples with genuine anonymous participant feedback if the team conducts the sessions. Keep the internal smoke-test result separate from independent user research.
-
-**Evidence reviewed:** Product Owner-reported production smoke test dated 9 December 2026; FocusPulse v1.0 release.  
+**Evidence reviewed:** Product Owner-reported production smoke test dated 9 December 2026; Jira AP stories; FocusPulse v1.0 release.  
 **Last updated:** 10 December 2026.
