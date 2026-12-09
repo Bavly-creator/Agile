@@ -1,82 +1,89 @@
 # FocusPulse
 
-FocusPulse is a student-first workspace for managing courses, assignments, study plans, focus sessions, notes, and academic progress. The frontend uses HTML, CSS, and vanilla JavaScript. Pulse AI is an optional tool.
+FocusPulse is a student-focused study workspace for managing courses, tasks, study plans, focus sessions, notes, and academic progress. The frontend is built with HTML, CSS, and vanilla JavaScript; a small Node.js/Express server provides account and optional Pulse AI endpoints.
 
-**Live app:** set after deploying (see Deployment). The old GitHub Pages link is the guest-only static frontend.
-
-> GitHub Pages serves the static frontend only. Accounts and Pulse AI need the Node.js server in `server/`, which GitHub Pages cannot run.
-
-**Stack:** HTML + CSS + vanilla JavaScript (frontend) · Node.js + Express (small server in `server/`) · JSON file as the database (`server/data/db.json`) · Google Gemini for Pulse AI. Test data only: no real student records.
+**Live application:** https://agile.up.railway.app  
+**Repository:** https://github.com/Bavly-creator/Agile
 
 ## Features
 
-- Dashboard with schedule, tasks, deadlines, course overview, study activity, and meaningful empty states.
-- Course creation and management, course details, task editing and completion, and a daily, weekly, and monthly planner.
-- Availability-based study suggestions using open tasks, deadlines, and exam topics. Suggested sessions can be reviewed and edited before study; replacing suggestions requires confirmation.
-- Editorial digital focus timer with course and objective association, short and long breaks, reset, session history, timestamp-based countdown, and refresh recovery.
-- Notes with search, course organization, tags, pinning, and a study journal that can link to courses and completed sessions.
-- Progress, achievements, study groups, sound preferences, and a local data export.
-- Forest, Sage, and Cream light and dark themes, responsive layouts, gentle background motion, and reduced-motion support.
-- Pulse AI (Gemini): tutoring chat, lecture-grounded answers with slide citations, summaries, quizzes and flashcards.
+- Dashboard for courses, tasks, deadlines, and study activity.
+- Course management, daily goals, and study planning.
+- Focus timer, breaks, session history, and progress tracking.
+- Notes, streaks, achievements, and study groups.
+- Responsive layouts and light/dark themes.
+- Optional Pulse AI features through the server-side Gemini integration.
+
+## Technology
+
+- Frontend: HTML, CSS, vanilla JavaScript.
+- Backend: Node.js and Express in `server/`.
+- Account storage: JSON file managed by `server/db.js`.
+- AI: Google Gemini, when a server-side API key is configured.
+- Quality: ESLint, Jest, Cucumber/Gherkin, and GitHub Actions.
 
 ## Run locally
 
-### Full app: website + accounts + Pulse AI (recommended)
+**Requirements:** Node.js 20 or newer.
 
-Needs [Node.js](https://nodejs.org/) 20 or newer.
+1. Clone the repository and open a terminal in the repository root.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Copy `server/.env.example` to `server/.env`.
+4. Add `GEMINI_API_KEY` to `server/.env` only if you want to enable Pulse AI.
+5. Start the application:
+   ```bash
+   npm start
+   ```
+6. Open http://localhost:3000.
 
-1. Open a terminal in the `server` folder.
-2. Copy `.env.example` to `.env` and put your Gemini API key in `GEMINI_API_KEY` (get one at [Google AI Studio](https://aistudio.google.com/apikey)). Without a key, accounts still work and Pulse AI shows clearly-labelled offline samples.
-3. Run `npm install` once, then `npm start`.
-4. Open the address it prints, normally <http://localhost:3000>. If port 3000 is busy, set another `PORT` in `.env`.
+The root scripts install the server dependencies and start the Express server. The server serves the frontend and API from the same origin. Never commit `server/.env`, API keys, or files under `server/data/`.
 
-The server serves the website and the API from the same address. It listens on this computer only; set `HOST=0.0.0.0` in `.env` to reach it from other devices on your network.
+## Tests and quality checks
 
-**Demo accounts** (created on first start): `student@focuspulse.edu` and `alex@focuspulse.edu`, password `StudyHard123!`, or use the one-click buttons on the sign-in page.
+Run these commands from the repository root:
 
-### Website only (guest workspace)
+```bash
+npm run lint
+npm test
+npm run test:coverage
+npm run test:bdd
+```
 
-Serve the `FocusPulse` folder with any static server (for example VS Code Live Server), open `index.html` and choose **Continue as Guest**. Without the server, sign-in uses a browser-only demo fallback and Pulse AI shows offline samples.
+The GitHub Actions workflow runs lint, unit tests with coverage enforcement, and Gherkin scenarios on pushes to `main`/ `master` and on pull requests.
 
-## The server (`server/`)
+**Latest recorded CI run:** [Run #34 — successful](https://github.com/Bavly-creator/Agile/actions/runs/48339237881).
 
-| File | What it does |
+## Repository map
+
+| Path | Purpose |
 |---|---|
-| `server.js` | Starts Express, serves the website, mounts the API, blocks access to server files |
-| `auth.js` | Account routes under `/api/auth` |
-| `ai.js` | Pulse AI routes under `/api/ai` (Gemini) |
-| `db.js` | Reads and writes the JSON database |
-| `data/db.json` | Accounts, sign-in sessions, reset tokens (created on first start) |
-| `data/documents/` | Uploaded lecture text for Pulse AI |
-| `.env` | Secrets and settings: **never commit or share it** (it is in `.gitignore`) |
+| `index.html` and other root HTML files | Main application pages |
+| `css/` | Stylesheets |
+| `js/` | Frontend behavior and modules |
+| `server/` | Express server, authentication, AI routes, and data access |
+| `tests/` | Jest unit tests |
+| `features/` | Cucumber/Gherkin scenarios and step definitions |
+| `docs/` | Project process, evaluation, and team documentation |
+| `week4/`, `week5/` | Earlier coursework evidence |
+| `lab6/` | Lab 6 source code and automated tests |
+| `docs/lab6/` | Lab 6 report and evidence |
 
-**Accounts** (`/api/auth`): `register`, `login`, `logout`, `me`, `forgot-password`, `reset-password`, `verify-email`, `resend-verification`.
+## Deployment notes
 
-- Passwords are stored as salted scrypt hashes; sign-in uses an HttpOnly session cookie (7 days) and a CSRF token; repeated failed sign-ins are slowed down.
-- There is no email service: new accounts are active immediately, and a password reset link (valid 30 minutes) is **printed in the server terminal** instead of being emailed.
+The production application is hosted on Railway at the URL above. Configure secrets such as `GEMINI_API_KEY` in Railway's environment settings, not in source control. The server does not create demo accounts when `NODE_ENV=production`; users can use guest mode or register a normal account.
 
-**Pulse AI** (`/api/ai`): `chat` (streamed answers with conversation memory; Tutor, Lecture and Combined modes), `upload` (TXT, Markdown, JSON, CSV, DOCX and PDF up to 10 MB; PDFs are read by Gemini), and `generate` (summaries, 5-question quizzes, 8 flashcards).
+Account records are stored by the server in its JSON data file. Study workspace data is stored in browser localStorage and is not automatically synchronized between devices. Confirm the Railway storage/persistence configuration before relying on server-side account data across redeployments.
 
-- The Gemini key stays on the server and is never sent to the browser.
-- `GEMINI_MODEL` is the main model; if it is busy or unavailable, `GEMINI_FALLBACK_MODELS` are tried in order.
-- If the server is running but Gemini fails, Pulse AI shows the real error. Built-in sample answers appear only when there is no AI server, and they are labelled as samples.
+## Coursework documentation
 
-## Where data lives
+- [Evaluation readiness](docs/evaluation-readiness.md)
+- [Definition of Done proposal](docs/definition-of-done.md)
+- [Demo script](docs/demo-script.md)
+- [User feedback record](docs/user-feedback.md)
+- [Sprint 4 retrospective](docs/retrospective-sprint-4.md)
+- [AI use log](docs/ai-log.md)
+- [Lab 6 report](docs/lab6/README.md)
 
-- **Accounts** are in `server/data/db.json`.
-- **Study data** (courses, sessions, tasks, notes, planner, groups, badges) stays in the browser's `localStorage`, keyed by account, so it does not sync between devices. Signing up or signing in from a guest workspace moves the guest's data, including study groups, to the account.
-- Use **Export my data** (Settings or Profile) for a backup of the signed-in account's data only.
-
-An optional Supabase client and template exist in `js/supabase.js` and `js/config.example.js`, but the pages do not load them; configuring those values alone does not enable Supabase. If you wire it in, use only a publishable/anon key in the browser, never a service-role key.
-
-## Deployment
-
-GitHub Pages publishes the static frontend only and cannot run the server. To put accounts and Pulse AI online, deploy the `server` folder to a Node.js host (for example Render or Railway), set `GEMINI_API_KEY` in the host's environment settings, and use HTTPS. A JSON file is fine for a course project but not for many users; a real deployment would move to a managed database with backups.
-
-
-### Deploy to Render (step by step)
-
-1. Push this folder to a GitHub repo (`server/.env` and `server/data/` are git-ignored).
-2. On render.com choose **New > Blueprint** (uses `render.yaml`) or **New > Web Service**: build `npm install`, start `npm start`.
-3. Set `GEMINI_API_KEY` in the Render dashboard (never in the repo).
-4. Free-tier disks are ephemeral: accounts and uploaded lectures reset on redeploy. Add a persistent disk mounted at `server/data`, or move accounts to a managed database.

@@ -12,7 +12,7 @@ This is a rehearsal script, not evidence that a feature has been demonstrated su
 | 4:00–5:30 | Mina Ehab | Focus history and streak | Show completed-session history, daily progress, and streak behavior. Explain the local-date rule with the relevant test. |
 | 5:30–7:00 | David Alber | Insights | Show the weekly chart and course breakdown; explain how completed sessions feed the statistics. |
 | 7:00–8:30 | David Gerges | Collaboration and motivation | Show study-group creation/joining, weekly group totals, challenges, and badges. |
-| 8:30–9:30 | Nicole Aziz | Engineering evidence | Open the GitHub Actions main CI run. State the measured results: 52 unit tests, 9 passing Gherkin scenarios, and coverage of 100% statements, 94.61% branches, 100% functions, and 100% lines. |
+| 8:30–9:30 | Nicole Aziz | Engineering evidence | Open the GitHub Actions latest main CI run. State the measured results: 52 unit tests, 9 passing Gherkin scenarios, and coverage of 100% statements, 94.61% branches, 100% functions, and 100% lines. |
 | 9:30–10:00 | All / Nicole closes | Wrap-up | Summarize the student value, mention one limitation honestly, and invite questions. |
 
 ## Rehearsal checklist
@@ -31,4 +31,4 @@ This is a rehearsal script, not evidence that a feature has been demonstrated su
 - Speaker-to-feature suggestions are based on current Jira story assignments and commit attribution; the team should confirm them together.
 - Do not present local browser storage as cross-device synchronization.
 - Do not present Pulse AI, email verification, or password recovery as production-ready unless the deployed backend and required external services have been tested.
-- The main CI evidence is [run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098).
+- The main CI evidence is [run #19](https://github.com/Bavly-creator/Agile/actions/runs/48339237881).
