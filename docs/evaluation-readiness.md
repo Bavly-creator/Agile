@@ -1,61 +1,101 @@
-# FocusPulse — Project Evaluation Readiness
+# FocusPulse — Final Evaluation Readiness
 
-This checklist separates repository evidence from activities that require confirmation by the team. Do not mark a rehearsal, user test, approval, or retrospective complete without its real evidence.
+**Purpose:** A factual checklist for the final university evaluation. It distinguishes verified repository evidence from checks that the team must still perform or approve.
 
-**Repository:** https://github.com/Bavly-creator/Agile  
-**Deployed application:** https://agile.up.railway.app  
-**Jira project:** [Agile Project board](https://bavlyromany.atlassian.net/jira/software/projects/AP/boards/2)
+- Repository: https://github.com/Bavly-creator/Agile
+- Live application: https://agile.up.railway.app/
+- Jira board: https://bavlyromany.atlassian.net/jira/software/projects/AP/boards/2
+- Release: https://github.com/Bavly-creator/Agile/releases/tag/v1.0
+- Release tag: `v1.0`
+- Release target: `main`
+- Release commit: `5253760f021091c81ad35b5966cd24c88c6a55e0`
 
-## Application and MVP
+## 1. Product and deployment
 
-- [x] A Railway deployment URL is recorded: https://agile.up.railway.app.
-- [ ] The team has rechecked all agreed MVP flows on the live deployment immediately before evaluation.
-- [ ] The team has rehearsed the key business rule end to end on the deployed application.
-- [ ] The team has recorded the date and result of its final live smoke test.
+| Check | Current status | Evidence / next step |
+|---|---|---|
+| Public production URL documented | Verified | Railway URL above |
+| Application deployed on Railway | Previously verified online | Re-open the URL before the presentation |
+| Registration and login | Owner-reported smoke test passed | Repeat using a clean test account |
+| Dashboard access | Owner-reported smoke test passed | Show dashboard after sign-in |
+| Add a task | Owner-reported smoke test passed | Add a disposable demo task |
+| Mark a task complete | Owner-reported smoke test passed | Complete the demo task |
+| Remaining feature flows | Not fully re-verified in this final review | Team should test courses, goals, timer finish/cancel, history, streaks, groups, and persistence |
+| Cross-device synchronization | Not supported by browser localStorage | Do not promise synchronization between devices |
 
-## Engineering and CI
+The checks marked owner-reported are based on the team's reported smoke test, not an independent test run performed for this document.
 
-- [x] GitHub Actions CI is configured for pushes to `main`/`master` and pull requests.
-- [x] Latest main-branch CI run passed: [run #36](https://github.com/Bavly-creator/Agile/actions/runs/48401676556).
-- [x] Run #36 completed checkout, Node setup, dependency installation, lint, unit tests with coverage, Gherkin scenarios, and coverage artifact upload successfully.
-- [x] Earlier detailed engineering results are recorded in [run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098): 5 Jest suites / 52 tests; 100% statement, function, and line coverage; 94.61% branch coverage; 9 Gherkin scenarios / 28 steps.
-- [ ] Every team member can explain the tests and code they contributed.
+## 2. Engineering and automated quality
 
-## Release and Agile evidence
+<badge>Verified on main</badge>
 
-- [x] Jira project AP contains 19 Stories and 5 Epics (24 issues total).
-- [x] All 24 Jira issues were checked as Done in the latest project review.
-- [x] All four AP board sprints (Sprint 1–4) were independently checked as Closed.
-- [x] All 19 Story descriptions were previously checked for Given–When–Then acceptance criteria.
-- [ ] Confirm whether a `v1.0` release tag is required and create/verify it if appropriate.
-- [ ] A burndown or velocity chart based on actual sprint data is saved, if required by the course.
-- [ ] The team has reviewed and formally agreed to the proposed [Definition of Done](definition-of-done.md).
-- [ ] Sprint 4 retrospective notes and action items are completed from the team's actual discussion.
-- [ ] Feedback from at least three real users is recorded with consent and factual observations in [user-feedback.md](user-feedback.md).
+Latest main CI: [Run #38 — successful](https://github.com/Bavly-creator/Agile/actions/runs/48410387412)
 
-**Important:** Jira issues and sprints are marked complete/closed, but that alone does not prove that a retrospective, user testing, or a burndown/velocity report was completed. Keep those items open until their evidence exists.
+Run #38 checked out commit `5253760f021091c81ad35b5966cd24c88c6a55e0` and completed the following successfully:
 
-## Team contribution and presentation
+- ESLint.
+- Jest unit tests with coverage enforcement.
+- Gherkin/Cucumber BDD scenarios.
+- Coverage artifact upload.
 
-- [x] The repository history contains commits attributed to the five team members.
-- [ ] Peer evaluation is completed as instructed by the course.
-- [ ] Every member can explain one delivered story, its acceptance criteria, and its related commit or PR.
-- [ ] Every member can explain their code and a relevant test.
-- [ ] The team has rehearsed the demo within the required time limit.
-- [ ] Every member has a speaking part.
+Measured output from Run #38:
 
-## Evidence links
+| Measure | Result |
+|---|---:|
+| Jest suites | 5 passed |
+| Unit tests | 52 passed |
+| Statement coverage | 100% |
+| Branch coverage | 94.61% |
+| Function coverage | 100% |
+| Line coverage | 100% |
+| Gherkin scenarios | 9 passed |
+| Gherkin steps | 28 passed |
 
-- **Repository:** https://github.com/Bavly-creator/Agile
-- **Integration PR:** https://github.com/Bavly-creator/Agile/pull/13
-- **Deployed application:** https://agile.up.railway.app
-- **Jira board:** https://bavlyromany.atlassian.net/jira/software/projects/AP/boards/2
-- **Latest CI:** https://github.com/Bavly-creator/Agile/actions/runs/48401676556
-- **Detailed test metrics:** https://github.com/Bavly-creator/Agile/actions/runs/48128707098
-- **Definition of Done:** [docs/definition-of-done.md](definition-of-done.md)
-- **Demo plan:** [docs/demo-script.md](demo-script.md)
-- **Feedback record:** [docs/user-feedback.md](user-feedback.md)
-- **Sprint retrospective:** [docs/retrospective-sprint-4.md](retrospective-sprint-4.md)
+These figures describe the tested modules and scenarios in the CI workflow; they do not prove that every browser interaction or production integration has been tested.
 
-**Last repository/Jira review:** 2026-12-09  
-**Review note:** GitHub Actions and Jira states were checked. Live end-to-end testing, team approvals, user feedback, retrospective outcomes, and presentation rehearsal remain team-verification items.
+## 3. Agile and release evidence
+
+| Item | Verified state |
+|---|---|
+| Jira project | AP — Agile Project |
+| Epics | 5, previously checked as Done |
+| Stories | 19, previously checked as Done |
+| Total issues | 24, previously checked as Done |
+| Board sprints | Sprint 1–4, previously checked as Closed |
+| Story acceptance criteria | 19 story descriptions previously checked for Given–When–Then criteria |
+| GitHub release | Published: FocusPulse v1.0 |
+| Release tag | `v1.0`, targeting `main` |
+| Release commit | `5253760` |
+
+Closing Jira issues and sprints is not evidence that the team held a retrospective, collected user feedback, or produced a valid velocity/burndown analysis. Those activities need their own records.
+
+## 4. Team review still required
+
+- [ ] Every member has reviewed this document and agrees that the descriptions are accurate.
+- [ ] Each member can explain at least one assigned story, its acceptance criteria, implementation, and test.
+- [ ] The team has confirmed the speaking order and demo responsibilities.
+- [ ] The team has rehearsed the complete demo on the deployed build.
+- [ ] The team has run and recorded at least three genuine user-feedback sessions, if required by the course.
+- [ ] The team has discussed and approved the proposed Definition of Done.
+- [ ] The team has discussed and validated the Sprint 4 retrospective draft.
+- [ ] The instructor's required submission format and evidence have been checked.
+
+## 5. Presentation evidence links
+
+- [Repository](https://github.com/Bavly-creator/Agile)
+- [Integration PR #13](https://github.com/Bavly-creator/Agile/pull/13)
+- [Live application](https://agile.up.railway.app/)
+- [Jira board](https://bavlyromany.atlassian.net/jira/software/projects/AP/boards/2)
+- [Latest CI Run #38](https://github.com/Bavly-creator/Agile/actions/runs/48410387412)
+- [FocusPulse v1.0 release](https://github.com/Bavly-creator/Agile/releases/tag/v1.0)
+- [Demo script](demo-script.md)
+- [Definition of Done proposal](definition-of-done.md)
+- [User feedback protocol and record](user-feedback.md)
+- [Sprint 4 retrospective discussion draft](retrospective-sprint-4.md)
+- [AI use log](ai-log.md)
+
+## Final recommendation
+
+The repository, release, and main-branch CI evidence are in place. The remaining work is mainly human verification: rehearse the live demo, confirm the team understands its contributions, and record real user feedback and retrospective decisions. Do not mark those items complete until the activity has actually happened.
+
+**Last repository evidence review:** 10 December 2026.
