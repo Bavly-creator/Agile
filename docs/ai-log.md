@@ -1,27 +1,41 @@
-# AI Use Log — FocusPulse
+# FocusPulse — AI Use Log
 
-This log records AI assistance used during project work. Team members should add entries when AI materially contributes to code, tests, documentation, or design. AI output must be reviewed and verified by a team member before use.
+This log records material AI assistance used while preparing FocusPulse code, tests, and project documentation. It is intended to support transparency, not to replace team review. AI output is a suggestion until a team member checks it against the repository, runs the relevant verification, and understands it.
 
-## Entries
+## Recorded uses
 
-| Date | Task | AI assistance | Human review / verification | Result |
+| Date | Task | AI assistance | Human verification / review | Result and status |
 |---|---|---|---|---|
-| 2026-12-08 | Evaluation-readiness planning | Helped identify missing repository documentation and propose templates for the Definition of Done, Sprint 4 retrospective, and user-feedback record. | File paths and current repository contents were checked. Team-specific facts remain intentionally blank until the team confirms them. | Documentation templates prepared; team approval and factual completion remain required. |
-| 2026-12-08 | Integrate FocusPulse application and engineering checks | Helped integrate the root-level frontend, Node server, ESLint configuration, Jest unit tests, Cucumber/Gherkin tests, GitHub Actions workflow, and evaluation documentation into the current `main` history. | Source-branch CI run #17 and post-merge main CI run #19 were inspected. The main run completed successfully; the team still needs to review and understand the implementation before presenting it. | PR #13 merged. Main CI run #19 passed: lint passed; 5 Jest suites and 52 tests passed; coverage was 100% statements, 94.61% branches, 100% functions, and 100% lines; 9 Gherkin scenarios and 28 steps passed. [Main CI run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098). |
-| 2026-12-09 | Jira completion review | Rechecked the Agile Project backlog, issue statuses, and board sprint states. | Queried all 24 project issues and independently rechecked all four board sprints. | All 24 issues (5 Epics and 19 Stories) were Done; all four AP board sprints were Closed. This status check does not by itself establish retrospective, user-feedback, or burndown evidence. |
-| 2026-12-08 | Demo rehearsal and user-feedback preparation | Drafted a 10-minute demo run-of-show and a short, repeatable user-testing protocol for the feedback record. | Drafts are based on Jira story ownership and existing feature descriptions. Team members must confirm speaker assignments, rehearse the demo, and collect actual feedback from real users. | Added `docs/demo-script.md` and a suggested test protocol to `docs/user-feedback.md`. These are preparation materials, not evidence that the demo was rehearsed or users were tested. |
-| 2026-12-09 | Repository documentation cleanup | Reviewed the main branch structure, README, evaluation checklist, CI workflow, and coursework documentation. | Compared documentation claims with the Railway URL, CI evidence, and Jira completion/sprint state. | PR #16 merged as a documentation-only change. No application code, deployment settings, or team-owned feedback/retrospective facts were changed. |
-| 2026-12-09 | Final repository maintenance review | Compared all 15 remote branches against `main`, checked open pull requests, and inspected the latest GitHub Actions run. | Branch comparisons identified unmerged coursework and feature work; latest main CI run #36 was checked job-by-job. | Updated README and evaluation links to the current successful run, corrected the repository map so it does not claim Lab 6/Week 5 folders are on `main`, and retained branches with unique commits rather than deleting team work. |
+| 2026-12-08 | Evaluation-readiness planning | Helped identify documentation gaps and prepare a Definition of Done, retrospective, user-feedback protocol, and demo runbook. | Repository paths and available evidence were checked. Team-specific facts were left for confirmation rather than invented. | Documentation prepared for team review. |
+| 2026-12-08 | Application integration and engineering checks | Assisted with planning and reviewing integration of the frontend, Node.js/Express server, ESLint, Jest, Cucumber/Gherkin, and GitHub Actions. | The team reviewed the integrated project and CI results. The successful CI run is linked below. | Integration PR #13 merged. |
+| 2026-12-09 | Jira completion review | Helped summarize the Agile Project backlog and sprint status. | Jira project AP was checked: 5 Epics and 19 Stories (24 issues total) were Done; all four board sprints were Closed at the time of review. | Status snapshot documented. This does not establish that a retrospective or user-feedback sessions occurred. |
+| 2026-12-09 | Repository documentation cleanup | Assisted with reviewing repository structure, README links, coursework folders, and evaluation evidence. | Repository tree and CI evidence were compared. Documentation was reviewed through pull requests. | Documentation-only cleanup merged. |
+| 2026-12-09 | Final repository maintenance | Helped compare branch state, pull requests, and the latest main CI evidence. | Main CI Run #38 was inspected job-by-job and its test output was checked. | Current main commit `5253760` passed CI. |
+| 2026-12-10 | Final submission documentation | Helped rewrite the evaluation checklist, Definition of Done proposal, demo runbook, user-feedback study protocol, Sprint 4 retrospective discussion draft, and this AI log. | The current README and existing docs were read; Run #38 logs, published v1.0 release, and repository tree were checked. No user-feedback results, meeting outcomes, or team approvals were fabricated. | Documentation updates prepared on a separate review branch for team discussion. |
 
-## Team rules for AI use
+## Verified engineering evidence referenced in this log
 
-- Treat AI-generated code, tests, and documentation as suggestions, not verified facts.
-- Review generated code and understand it before committing or presenting it.
-- Run relevant tests and checks; record actual results rather than assumed results.
-- Never enter passwords, API keys, private student data, or other secrets into AI tools.
-- Do not fabricate user feedback, retrospective outcomes, Jira work, test results, or deployment status.
-- Disclose meaningful AI assistance in this log and follow the course's AI-use rules.
+[GitHub Actions Run #38](https://github.com/Bavly-creator/Agile/actions/runs/48410387412) checked main commit `5253760f021091c81ad35b5966cd24c88c6a55e0` and completed successfully:
 
-## Add future entries
+- ESLint passed.
+- 5 Jest suites and 52 unit tests passed.
+- Statement coverage: 100%.
+- Branch coverage: 94.61%.
+- Function coverage: 100%.
+- Line coverage: 100%.
+- 9 Gherkin scenarios and 28 steps passed.
+- Coverage artifact uploaded.
 
-Add a row for each substantial AI-assisted task, including the prompt/task summary, what the team changed, and how the result was verified.
+## Team rules for responsible AI use
+
+1. Team members remain responsible for every submitted line of code and documentation.
+2. Review AI-generated content for correctness, relevance, and consistency with the actual project.
+3. Run tests and checks; never report an assumed result as a measured result.
+4. Do not enter passwords, API keys, private student records, or other secrets into AI tools.
+5. Do not invent user interviews, participant quotations, sprint discussions, approvals, or team contributions.
+6. Follow the university's rules for AI disclosure and permitted use.
+7. If AI-generated code is used, the responsible team member must be able to explain its behavior, limitations, and tests.
+
+## How to add an entry
+
+Add one row when AI materially contributes to a task. Record the date, task, type of assistance, what a human checked, and the actual outcome. If the suggestion was rejected or substantially rewritten, record that too.

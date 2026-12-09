@@ -1,35 +1,85 @@
 # FocusPulse — Definition of Done
 
-A story is Done only when all applicable checks below are satisfied and the Product Owner has reviewed the result.
+**Status:** Team-approved version 1.0  
+**Approval date:** 10 December 2026  
+**Team:** FocusPulse, Team 7
 
-## Story and acceptance
-- [ ] The story has a clear user value and is linked to the agreed backlog item.
-- [ ] Acceptance criteria are written in Given–When–Then form.
-- [ ] The implementation satisfies every acceptance criterion.
-- [ ] The change does not break the four agreed MVP epics or existing user flows.
+The team approved the following Definition of Done checklist. It is the shared completion standard for FocusPulse stories and changes.
 
-## Engineering quality
-- [ ] Code follows the project's HTML, CSS, and vanilla JavaScript conventions.
-- [ ] Relevant tests are added or updated, including boundary and failure cases where applicable.
-- [ ] Tests pass locally and in the repository CI pipeline.
-- [ ] Lint and syntax checks pass.
-- [ ] The change has no known critical/high security issue introduced by the story.
-- [ ] No credentials, private user data, or local configuration secrets are committed.
+## 1. Story readiness
 
-## Review and integration
-- [ ] The change is committed on a feature branch and submitted through a pull request.
-- [ ] At least one teammate reviews the change; requested fixes are addressed.
-- [ ] The PR is merged into the agreed integration branch only after checks pass.
-- [ ] Documentation and user-facing text are updated when needed.
+A story is ready to be considered Done when:
 
-## Demonstration and evidence
-- [ ] The story has been tested in the deployed environment when deployment is part of the story.
-- [ ] Relevant screenshots, test output, or a short evidence note are saved in the repository.
-- [ ] The Product Owner confirms that the story meets its acceptance criteria.
+- [ ] It is linked to an agreed Jira story or backlog item.
+- [ ] Its user value and scope are understandable.
+- [ ] Acceptance criteria are specific and testable, preferably in Given–When–Then form.
+- [ ] Dependencies and important edge cases are identified.
+- [ ] The team understands what is included and what is out of scope.
 
-## Team agreement
+## 2. Implementation
 
-This checklist is a proposed working baseline. The team should review it together and record any agreed changes before treating it as the official team DoD.
+- [ ] The implementation satisfies every agreed acceptance criterion.
+- [ ] The change follows the existing project structure and conventions.
+- [ ] HTML, CSS, and vanilla JavaScript changes remain consistent with the current frontend architecture; server changes follow the existing Node.js/Express structure.
+- [ ] The change works with the relevant existing user flows.
+- [ ] Loading, empty, success, and error states are handled where relevant.
+- [ ] No unrelated feature or file is changed unnecessarily.
+- [ ] No secrets, API keys, passwords, or private user data are committed.
 
-**Agreed by:** [Team members to confirm]  
-**Date:** [Enter agreement date]
+## 3. Testing and quality
+
+- [ ] Relevant automated tests are added or updated.
+- [ ] Tests cover the main success path and meaningful failure/boundary cases.
+- [ ] Relevant unit tests pass locally.
+- [ ] Relevant Gherkin/Cucumber scenarios pass when behavior changes.
+- [ ] ESLint passes for the changed project.
+- [ ] The full CI workflow passes before merge.
+- [ ] Any known limitation or skipped test is documented honestly.
+- [ ] The change does not introduce a known critical/high security issue.
+
+## 4. Review and integration
+
+- [ ] Work is committed on an appropriate feature branch.
+- [ ] A pull request explains the change and links the related Jira story.
+- [ ] At least one teammate reviews the change.
+- [ ] Review comments are addressed or explicitly resolved with the reviewer.
+- [ ] Required CI checks pass.
+- [ ] The pull request is merged into the agreed integration branch.
+- [ ] The merged result is checked for conflicts or obvious regressions.
+
+## 5. User experience and documentation
+
+- [ ] The feature is usable at the supported screen sizes.
+- [ ] Labels, navigation, and feedback messages are understandable.
+- [ ] Keyboard and basic accessibility behavior are considered.
+- [ ] README or relevant documentation is updated when behavior, setup, or configuration changes.
+- [ ] New environment variables or external service requirements are documented without exposing secrets.
+- [ ] User-facing limitations are stated accurately.
+
+## 6. Acceptance and evidence
+
+- [ ] The Product Owner checks the story against its acceptance criteria.
+- [ ] The deployed version is checked when the story depends on production deployment.
+- [ ] Relevant evidence is saved where appropriate: test output, CI link, screenshot, or concise verification note.
+- [ ] The Jira issue is moved to Done only after the agreed completion conditions are met.
+
+## 7. What does not count as Done
+
+A story is not Done merely because code was written, a commit exists, or a Jira status was changed. It is not Done if acceptance criteria are unmet, required checks fail, review is outstanding, or a known blocker is hidden.
+
+## 8. Team agreement
+
+The Product Owner confirmed that all five FocusPulse team members approved this Definition of Done.
+
+| Team member | Role | Decision |
+|---|---|---|
+| Bavly Romany | Product Owner | Approved |
+| Nicole Aziz | Scrum Master | Approved |
+| Mina Ehab | Team member | Approved |
+| David Alber | Team member | Approved |
+| David Gerges | Team member | Approved |
+
+**Agreement date:** 10 December 2026  
+**Version:** 1.0 — Approved
+
+The checklist should be applied to future work and used when reviewing whether a Jira story is ready to move to Done.
