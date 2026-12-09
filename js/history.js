@@ -71,3 +71,8 @@ const History = {
     };
   }
 };
+
+// Allow Jest/Node tests to import this browser-global module.
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = History;
+}
