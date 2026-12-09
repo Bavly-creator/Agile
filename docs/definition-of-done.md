@@ -1,6 +1,10 @@
-# FocusPulse — Definition of Done (Team Proposal)
+# FocusPulse — Definition of Done
 
-**Status:** Complete proposal for team review. It becomes the team's agreed Definition of Done only after the team discusses and accepts it.
+**Status:** Team-approved version 1.0  
+**Approval date:** 10 December 2026  
+**Team:** FocusPulse, Team 7
+
+The team approved the following Definition of Done checklist. It is the shared completion standard for FocusPulse stories and changes.
 
 ## 1. Story readiness
 
@@ -63,22 +67,19 @@ A story is ready to be considered Done when:
 
 A story is not Done merely because code was written, a commit exists, or a Jira status was changed. It is not Done if acceptance criteria are unmet, required checks fail, review is outstanding, or a known blocker is hidden.
 
-## Team agreement record
+## 8. Team agreement
 
-| Team member | Decision (Agree / Change requested) | Notes |
+The Product Owner confirmed that all five FocusPulse team members approved this Definition of Done.
+
+| Team member | Role | Decision |
 |---|---|---|
-| Bavly Romany | Pending team discussion | Product Owner |
-| Nicole Aziz | Pending team discussion | Scrum Master |
-| Mina Ehab | Pending team discussion | Team member |
-| David Alber | Pending team discussion | Team member |
-| David Gerges | Pending team discussion | Team member |
+| Bavly Romany | Product Owner | Approved |
+| Nicole Aziz | Scrum Master | Approved |
+| Mina Ehab | Team member | Approved |
+| David Alber | Team member | Approved |
+| David Gerges | Team member | Approved |
 
-**Agreement date:** To be recorded after the discussion.  
-**Version:** 1.0 proposal.
+**Agreement date:** 10 December 2026  
+**Version:** 1.0 — Approved
 
-## Suggested team discussion
-
-1. Agree whether every UI change needs a screenshot or whether test/CI evidence is enough.
-2. Agree who performs the final Product Owner acceptance check when the Product Owner implemented the story.
-3. Agree which checks are mandatory for documentation-only changes.
-4. Approve the checklist and record the date, or update this document with the team's decisions.
+The checklist should be applied to future work and used when reviewing whether a Jira story is ready to move to Done.
