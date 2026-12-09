@@ -172,8 +172,10 @@ app.use((error, req, res, next) => {
   res.status(status).send(message);
 });
 
-// Initialize demo accounts.
-auth.seedDemoAccounts();
+// Initialize demo accounts only outside production.
+if (process.env.NODE_ENV !== 'production') {
+  auth.seedDemoAccounts();
+}
 
 // Start server.
 const server = app.listen(PORT, HOST, () => {
