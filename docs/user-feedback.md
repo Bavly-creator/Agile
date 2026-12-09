@@ -1,123 +1,131 @@
-# FocusPulse — User Feedback Study and Record
+# FocusPulse — User Feedback and Usability Evidence
 
-**Study status:** Protocol prepared; participant sessions and findings have not yet been recorded. This document is ready for the team to run. It intentionally contains no invented participant comments or results.
+**Evidence status:** One real internal production smoke test was reported by the Product Owner on 9 December 2026. No independent participant interview, usability session, rating, or verbatim user comment is recorded in the available project evidence. The internal smoke test is documented below without mislabelling it as external user feedback.
 
-## 1. Purpose
+## 1. Application under test
 
-Collect practical feedback from at least three people who represent potential student users. The purpose is to understand whether FocusPulse is understandable and useful, identify friction in common tasks, and decide which improvements should be prioritized.
+- Application: https://agile.up.railway.app/
+- Release: [FocusPulse v1.0](https://github.com/Bavly-creator/Agile/releases/tag/v1.0)
+- Repository: https://github.com/Bavly-creator/Agile
 
-**Application under test:** https://agile.up.railway.app/  
-**Release:** FocusPulse v1.0 — https://github.com/Bavly-creator/Agile/releases/tag/v1.0
+## 2. Actual recorded smoke test
 
-## 2. Participant and consent rules
+### Session FP-SMOKE-01
 
-- Invite three or more real participants. They do not need to be named in this repository.
-- Use labels such as Participant 1, Participant 2, and Participant 3.
-- Explain that participation is voluntary and that comments will be used to improve/evaluate the project.
-- Ask permission before recording a direct quote or identifying a participant.
-- Do not collect passwords, private academic records, personal contact details, or other unnecessary sensitive information.
-- If a participant does not consent to a quote, record a neutral observation without identifying them.
-- Do not ask the participant to share their account credentials.
+| Field | Recorded information |
+|---|---|
+| Date | 9 December 2026 |
+| Tester | Product Owner (Bavly Romany), as reported in the project conversation |
+| Environment | Production website on Railway |
+| URL | https://agile.up.railway.app/ |
+| Test type | Internal functional smoke test; not an independent usability interview |
+| Number of external participants | 0 recorded |
+| Test source | Product Owner's explicit report that the flows below worked |
 
-## 3. Session protocol (10–15 minutes per participant)
+### Actual outcomes
 
-**Moderator:** One team member.  
-**Observer / note taker:** A second team member if available.  
-**Method:** Ask the participant to attempt the tasks without step-by-step coaching. Observe where they hesitate, make errors, or ask for help.
+| Step | Action performed | Recorded outcome |
+|---|---|---|
+| 1 | Register an account | Passed |
+| 2 | Log in | Passed |
+| 3 | Open the dashboard | Passed |
+| 4 | Add a task | Passed |
+| 5 | Mark the task as Complete | Passed |
 
-### Introduction to read aloud
+**Recorded result:** 5 of 5 reported smoke-test steps passed.
 
-> We are testing our FocusPulse student study application, not testing you. Please try the tasks in your own way and tell us what you expect to happen. You can stop at any time. We will record brief notes, not passwords or private academic information.
+**Important limitation:** The report does not include browser version, device, exact execution time, screenshots, test-account details, or independent observer notes. These details are not reconstructed or guessed.
+
+## 3. What this test tells us
+
+- The reported production path from account creation/sign-in to dashboard use worked for the tester.
+- The basic task workflow was reported to work through adding a task and marking it Complete.
+- This is functional smoke-test evidence. It does not measure ease of use, satisfaction, discoverability, accessibility, or whether students would use the product regularly.
+- No direct user quote or rating is available, so none is included.
+
+## 4. Independent student feedback — not yet collected
+
+The project evidence available for this document contains no completed sessions from three independent student participants. Do not present the Product Owner's smoke test as three user interviews or claim that external feedback was collected.
+
+If the course requires external feedback, run the following short study with at least three real participants.
+
+### Session method
+
+1. Invite a student who has not built the application.
+2. Explain that the team is evaluating the product, not the participant.
+3. Ask them to try the tasks without step-by-step help.
+4. Record task outcomes and observable difficulties.
+5. Ask the post-task questions.
+6. Obtain consent before recording any direct quote.
+7. Use anonymous participant labels and do not record passwords or private academic data.
 
 ### Tasks
 
-| No. | Task | What the team should observe |
+| No. | Participant task | What to record |
 |---|---|---|
-| 1 | Open the app and enter using the available guest or registration/sign-in path. | Is the entry point understandable? Does the participant know what to do next? |
-| 2 | Find the dashboard and explain what information is most useful. | Can they understand the layout and identify the next action? |
-| 3 | Add or find a course and create a task or daily goal if available. | Are labels, forms, and save/confirmation messages clear? |
-| 4 | Start a focus session and inspect the timer controls. | Can they start, pause/resume, finish, or cancel as supported by the current build? |
-| 5 | Find history/progress/streak information. | Can they explain what the displayed information means? |
-| 6 | Find a study group, challenge, or badge if included in the tested build. | Is the feature discoverable and understandable? |
-| 7 | Describe one thing they liked and one thing they would change. | Capture the participant's own words only with consent. |
+| 1 | Open the app and use the available guest or registration/sign-in route. | Whether the entry path is clear; completed/partial/blocked |
+| 2 | Find the dashboard and explain its main information. | What they understand without help |
+| 3 | Add or find a course and create a task/daily goal if available. | Any unclear labels, form issues, or confirmation feedback |
+| 4 | Start a focus session and inspect its controls. | Whether start, pause/resume, finish, and cancel are understandable and work |
+| 5 | Find history, progress, or streak information. | Whether the displayed information is understandable |
+| 6 | Find a group, challenge, or badge if available. | Whether the feature is discoverable |
+| 7 | Name one positive point and one improvement. | Their own words, only with permission |
 
-If a feature is unavailable or fails, record it as a result. Do not skip it and report the task as successful.
+### Questions
 
-## 4. Post-task questions
+1. What did you think the application was for when you first opened it?
+2. Which part was easiest to use?
+3. Where did you hesitate or need help?
+4. Was any label or message confusing?
+5. Which feature would be most useful to your study routine?
+6. What is the first change you would make?
+7. Would you use it again? Why?
 
-1. What did you think FocusPulse was for when you first opened it?
-2. Which part was easiest to use? Why?
-3. Where did you hesitate or feel unsure?
-4. Did any label, button, or message confuse you?
-5. Which feature would be most useful in your study routine?
-6. What is one change you would make first?
-7. Would you use the application again? Why or why not?
+## 5. Participant records — add only after real sessions
 
-## 5. Participant session records
+### Participant 1
 
-Copy this block once for each participant. Keep the participant anonymous unless they explicitly agree otherwise.
+- Date:
+- Device/browser:
+- Consent to anonymous notes: Yes / No
+- Tasks completed / partial / blocked:
+- Observed difficulties:
+- Positive observation:
+- Suggested improvement:
+- Anonymous quote (only with consent):
 
-### Participant [number]
+### Participant 2
 
-- **Date and time:**
-- **Moderator:**
-- **Observer:**
-- **Device/browser:**
-- **App URL/version:** https://agile.up.railway.app/ — FocusPulse v1.0
-- **Consent to take notes:** Yes / No
-- **Consent to quote anonymously:** Yes / No
+- Date:
+- Device/browser:
+- Consent to anonymous notes: Yes / No
+- Tasks completed / partial / blocked:
+- Observed difficulties:
+- Positive observation:
+- Suggested improvement:
+- Anonymous quote (only with consent):
 
-| Task | Result (Completed / Partial / Blocked / Not attempted) | Observation (factual, no interpretation) |
-|---|---|---|
-| Entry / sign-in | | |
-| Dashboard | | |
-| Course / task / goal | | |
-| Focus timer | | |
-| History / progress | | |
-| Groups / badges (if tested) | | |
+### Participant 3
 
-**What worked well?**
+- Date:
+- Device/browser:
+- Consent to anonymous notes: Yes / No
+- Tasks completed / partial / blocked:
+- Observed difficulties:
+- Positive observation:
+- Suggested improvement:
+- Anonymous quote (only with consent):
 
-- 
+## 6. Consolidated findings
 
-**Problems or points of confusion:**
+| Evidence source | Actual finding | Interpretation | Follow-up |
+|---|---|---|---|
+| FP-SMOKE-01, Product Owner, 9 Dec 2026 | Registration, login, dashboard, add task, and mark Complete were all reported as passed | Basic account-to-task path worked for this internal tester | Repeat on presentation device and capture fresh evidence |
+| Independent student sessions | No completed session records available | No defensible conclusion about student usability or satisfaction yet | Run the three sessions above if required |
 
-- 
+## 7. Limitations and honest reporting
 
-**Participant's suggested improvement:**
+The internal smoke test was reported by one project team member and is not independent user research. A sample of three students would still be a small formative sample, not representative evidence for all students. Report only what participants actually did and said. Do not invent names, dates, quotes, satisfaction scores, or outcomes.
 
-- 
-
-**Optional anonymous quote (only with consent):**
-
-> 
-
-## 6. Consolidated findings and prioritization
-
-Complete this table only after the sessions. Combine repeated observations, but keep the source participant labels so the team can trace each finding.
-
-| Finding | Participants affected | Evidence / observation | Priority | Team decision | Related Jira story |
-|---|---|---|---|---|---|
-| To be completed from actual sessions | | | High / Medium / Low | Accept / Defer / Reject with reason | |
-
-Suggested priority guide:
-- **High:** Blocks a core task, risks data loss, or creates a serious misunderstanding.
-- **Medium:** Causes repeated friction but a workaround exists.
-- **Low:** Cosmetic or optional improvement.
-
-## 7. Study summary (complete after testing)
-
-- **Number of participants who completed a session:**
-- **Most consistently positive observation:**
-- **Most common usability problem:**
-- **Number of blocked/partially completed tasks:**
-- **Improvements accepted by the team:**
-- **Improvements deferred and why:**
-- **Related Jira issues / PRs:**
-
-## 8. Limitations
-
-A small convenience sample of three participants is useful for formative feedback, but it is not representative of all students. Feedback describes the tested version, device, and conditions only. It should not be presented as proof of general usability or learning improvement.
-
-**Collection owner:** Team to assign.  
-**Record status:** Ready for sessions; no participant results entered yet.
+**Record owner:** FocusPulse team.  
+**Last evidence update:** 10 December 2026.
