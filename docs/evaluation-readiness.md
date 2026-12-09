@@ -16,9 +16,9 @@ This checklist separates repository evidence from activities that require confir
 ## Engineering and CI
 
 - [x] GitHub Actions CI is configured for pushes to `main`/`master` and pull requests.
-- [x] The latest recorded main-branch CI run passed: [run #34](https://github.com/Bavly-creator/Agile/actions/runs/48339237881).
-- [x] Run #34 completed checkout, Node setup, dependency installation, lint, unit tests with coverage, Gherkin scenarios, and artifact upload successfully.
-- [x] Earlier verified engineering results recorded in the project history: 5 Jest suites / 52 tests; 100% statement, function, and line coverage; 94.61% branch coverage; 9 Gherkin scenarios / 28 steps. Re-run locally or inspect the linked CI artifacts if presenting exact metrics.
+- [x] Latest main-branch CI run passed: [run #36](https://github.com/Bavly-creator/Agile/actions/runs/48401676556).
+- [x] Run #36 completed checkout, Node setup, dependency installation, lint, unit tests with coverage, Gherkin scenarios, and coverage artifact upload successfully.
+- [x] Earlier detailed engineering results are recorded in [run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098): 5 Jest suites / 52 tests; 100% statement, function, and line coverage; 94.61% branch coverage; 9 Gherkin scenarios / 28 steps.
 - [ ] Every team member can explain the tests and code they contributed.
 
 ## Release and Agile evidence
@@ -33,7 +33,7 @@ This checklist separates repository evidence from activities that require confir
 - [ ] Sprint 4 retrospective notes and action items are completed from the team's actual discussion.
 - [ ] Feedback from at least three real users is recorded with consent and factual observations in [user-feedback.md](user-feedback.md).
 
-**Important:** Jira issues and sprints are now marked complete/closed, but that alone does not prove that a retrospective, user testing, or a burndown/velocity report was completed. Keep those items open until their evidence exists.
+**Important:** Jira issues and sprints are marked complete/closed, but that alone does not prove that a retrospective, user testing, or a burndown/velocity report was completed. Keep those items open until their evidence exists.
 
 ## Team contribution and presentation
 
@@ -50,7 +50,8 @@ This checklist separates repository evidence from activities that require confir
 - **Integration PR:** https://github.com/Bavly-creator/Agile/pull/13
 - **Deployed application:** https://agile.up.railway.app
 - **Jira board:** https://bavlyromany.atlassian.net/jira/software/projects/AP/boards/2
-- **Latest CI:** https://github.com/Bavly-creator/Agile/actions/runs/48339237881
+- **Latest CI:** https://github.com/Bavly-creator/Agile/actions/runs/48401676556
+- **Detailed test metrics:** https://github.com/Bavly-creator/Agile/actions/runs/48128707098
 - **Definition of Done:** [docs/definition-of-done.md](definition-of-done.md)
 - **Demo plan:** [docs/demo-script.md](demo-script.md)
 - **Feedback record:** [docs/user-feedback.md](user-feedback.md)

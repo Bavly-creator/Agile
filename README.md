@@ -52,9 +52,11 @@ npm run test:coverage
 npm run test:bdd
 ```
 
-The GitHub Actions workflow runs lint, unit tests with coverage enforcement, and Gherkin scenarios on pushes to `main`/ `master` and on pull requests.
+The GitHub Actions workflow runs lint, unit tests with coverage enforcement, and Gherkin scenarios on pushes to `main`/`master` and on pull requests.
 
-**Latest recorded CI run:** [Run #34 — successful](https://github.com/Bavly-creator/Agile/actions/runs/48339237881).
+**Latest main CI run:** [Run #36 — successful](https://github.com/Bavly-creator/Agile/actions/runs/48401676556). Lint, unit tests with coverage, Gherkin scenarios, and coverage artifact upload all completed successfully.
+
+**Detailed test metrics:** [Run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098) recorded 52 unit tests, 9 Gherkin scenarios / 28 steps, 100% statement/function/line coverage, and 94.61% branch coverage. These are historical measured results; use the latest run's artifact when reporting current counts.
 
 ## Repository map
 
@@ -67,9 +69,8 @@ The GitHub Actions workflow runs lint, unit tests with coverage enforcement, and
 | `tests/` | Jest unit tests |
 | `features/` | Cucumber/Gherkin scenarios and step definitions |
 | `docs/` | Project process, evaluation, and team documentation |
-| `week4/`, `week5/` | Earlier coursework evidence |
-| `lab6/` | Lab 6 source code and automated tests |
-| `docs/lab6/` | Lab 6 report and evidence |
+
+Earlier coursework work is preserved on separate Git branches: `week5-quality` and `lab6`. Those folders are not part of the current `main` tree, so switch to the relevant branch to view that coursework.
 
 ## Deployment notes
 
@@ -85,5 +86,3 @@ Account records are stored by the server in its JSON data file. Study workspace 
 - [User feedback record](docs/user-feedback.md)
 - [Sprint 4 retrospective](docs/retrospective-sprint-4.md)
 - [AI use log](docs/ai-log.md)
-- [Lab 6 report](docs/lab6/README.md)
-
