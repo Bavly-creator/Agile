@@ -1,35 +1,86 @@
-# FocusPulse — 10-minute evaluation demo (draft)
+# FocusPulse — 10-Minute Evaluation Demo Runbook
 
-This is a rehearsal script, not evidence that a feature has been demonstrated successfully. Run the complete flow once before evaluation, use a clean demo account, and skip or explain any step that fails rather than claiming it worked.
+**Purpose:** A timed, repeatable route for presenting the deployed application and the engineering evidence. This is a runbook; it is not a claim that the final rehearsal has already happened.
 
-## Run of show
+- **Application:** https://agile.up.railway.app/
+- **Repository:** https://github.com/Bavly-creator/Agile
+- **Jira:** https://bavlyromany.atlassian.net/jira/software/projects/AP/boards/2
+- **Release:** https://github.com/Bavly-creator/Agile/releases/tag/v1.0
+- **Latest CI:** https://github.com/Bavly-creator/Agile/actions/runs/48410387412
 
-| Time | Speaker | Demo section | What to show |
+## 1. Before the presentation
+
+- Use a clean browser profile or a dedicated test account.
+- Never display a real password, private email, personal study data, or API key.
+- Confirm the Railway site loads and the test account can sign in.
+- Prepare a small amount of disposable demo data: one course and a few tasks.
+- Close unrelated tabs and keep the CI run, Jira board, and GitHub release ready.
+- Check that each speaker can explain the feature they present.
+- If a feature fails, explain the limitation and move to the next section. Do not pretend it worked.
+
+## 2. Run of show
+
+| Time | Suggested speaker | Section | Actions and talking points |
 |---|---|---|---|
-| 0:00–0:45 | Nicole Aziz | Opening and product goal | Introduce FocusPulse, the student problem, the four MVP areas, and the demo route. |
-| 0:45–2:15 | Bavly Romany | Account and academic setup | Register/sign in, open the dashboard, add a course, and show the daily goal/planner flow. |
-| 2:15–4:00 | Nicole Aziz | Focus timer | Start a focus session, show pause/resume and duration controls, explain how an interrupted session is treated, and show the break flow. |
-| 4:00–5:30 | Mina Ehab | Focus history and streak | Show completed-session history, daily progress, and streak behavior. Explain the local-date rule with the relevant test. |
-| 5:30–7:00 | David Alber | Insights | Show the weekly chart and course breakdown; explain how completed sessions feed the statistics. |
-| 7:00–8:30 | David Gerges | Collaboration and motivation | Show study-group creation/joining, weekly group totals, challenges, and badges. |
-| 8:30–9:30 | Nicole Aziz | Engineering evidence | Open the latest main-branch CI run (#36) to show that lint, unit tests with coverage, Gherkin scenarios, and artifact upload passed. For exact previously measured totals, open [run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098): 52 unit tests, 9 Gherkin scenarios / 28 steps, 100% statement/function/line coverage, and 94.61% branch coverage. |
-| 9:30–10:00 | All / Nicole closes | Wrap-up | Summarize the student value, mention one limitation honestly, and invite questions. |
+| 0:00–0:45 | Nicole Aziz | Opening | Introduce FocusPulse as a student study workspace. Explain the problem: keeping courses, tasks, and study habits organized. |
+| 0:45–2:15 | Bavly Romany | Account and dashboard | Show sign-in/guest entry as available, then dashboard. Explain the main information a student sees. |
+| 2:15–3:30 | Bavly Romany | Courses and goals | Add or open a course, show a daily goal/planning flow if it is available in the deployed build. Explain how it supports planning. |
+| 3:30–5:00 | Nicole Aziz | Focus timer | Start a focus session. Show the controls that are confirmed in the current build. Explain the difference between a completed and interrupted session only if verified. |
+| 5:00–6:15 | Mina Ehab | History and progress | Open session history, progress, and streak views. Explain what the displayed values represent. |
+| 6:15–7:30 | David Alber | Insights | Show the available insights/weekly chart and explain the source of its displayed data. Do not invent sample metrics. |
+| 7:30–8:30 | David Gerges | Groups and motivation | Show study groups, challenges, or badges only if these routes are working on the deployed version. |
+| 8:30–9:30 | Nicole Aziz | Agile and engineering evidence | Show Jira completion and the successful main CI run. Explain tests and coverage accurately. |
+| 9:30–10:00 | All / Nicole | Closing | Summarize the value, mention one honest limitation, and invite questions. |
 
-## Rehearsal checklist
+**Speaker assignments are suggestions based on the team's roles and prior planning. Confirm them with the team before the demo.** A speaker may hand a section to the teammate who actually implemented and understands it.
 
-- [ ] Use a fresh demo account and non-sensitive sample data.
-- [ ] Confirm the public deployment URL and every page before the presentation.
-- [ ] Test the account flow, timer completion/cancellation, course selection, history, streak, insights, groups, and badges.
-- [ ] Confirm that the demo environment has the services and environment variables it needs.
-- [ ] Open the CI run and coverage artifact before presenting.
-- [ ] Keep each speaker within the allotted time; total demo must not exceed 10 minutes.
-- [ ] Every member speaks and can explain their own code, story, and test.
-- [ ] Prepare a truthful fallback if a live feature or network service fails.
+## 3. Engineering evidence to show
 
-## Notes
+Open [GitHub Actions Run #38](https://github.com/Bavly-creator/Agile/actions/runs/48410387412). The run checked commit `5253760` and completed successfully:
 
-- Speaker-to-feature suggestions are based on current Jira story assignments and commit attribution; the team should confirm them together.
-- Do not present local browser storage as cross-device synchronization.
-- Do not present Pulse AI, email verification, or password recovery as production-ready unless the deployed backend and required external services have been tested.
-- Latest main CI evidence: [run #36](https://github.com/Bavly-creator/Agile/actions/runs/48401676556).
-- Detailed historical test metrics: [run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098).
+- ESLint passed.
+- 5 Jest suites passed; 52 unit tests passed.
+- Statement, function, and line coverage: 100%.
+- Branch coverage: 94.61%.
+- 9 Gherkin scenarios and 28 steps passed.
+- Coverage report artifact uploaded.
+
+Explain that coverage is a measure of the tested code paths, not proof that every user journey or production integration is flawless.
+
+## 4. Suggested product explanation
+
+> FocusPulse brings a student's study organization into one workspace. The application combines academic planning and tasks with focus sessions and progress views. The goal is to make it easier to decide what to study, stay focused, and review progress.
+
+Use only the features that are visible and working in the deployed build. The README describes the project as a vanilla HTML/CSS/JavaScript frontend with a Node.js/Express server.
+
+## 5. Rehearsal sign-off
+
+| Rehearsal check | Result |
+|---|---|
+| Live URL opened on presentation device | To be completed |
+| Sign-in / guest path tested | To be completed |
+| Dashboard and task flow tested | To be completed |
+| Course and daily-goal flow tested | To be completed |
+| Timer start, completion, and cancellation tested | To be completed |
+| History, streak, and insights checked | To be completed |
+| Group and badge flow checked, if included | To be completed |
+| CI and Jira tabs ready | To be completed |
+| All speakers have practiced | To be completed |
+| Total time is 10 minutes or less | To be completed |
+
+**Rehearsal date:** Record after the team performs it.  
+**Final demo outcome:** Record actual result after rehearsal.
+
+## 6. Questions to prepare for
+
+- What problem does FocusPulse solve for students?
+- Who is the target user?
+- How are user stories and acceptance criteria represented in Jira?
+- What does the focus timer record?
+- Which data is stored in browser localStorage, and what does that mean for using another device?
+- What does the automated test suite cover?
+- What is the difference between statement coverage and branch coverage?
+- What did the team learn from Sprint 4, and what would it improve next time?
+- Which parts were assisted by AI, and how did the team review that output?
+
+Each team member should answer from their own understanding and the actual implementation.
