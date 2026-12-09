@@ -303,10 +303,6 @@ const Timer = {
           notes: `Session cancelled: ${reason}`
         });
         interruptionSaved = Storage.saveData(STORAGE_KEYS.SESSIONS, sessions);
-        if (window.Goals) {
-          const progress = Goals.getTodayProgress();
-          if (progress.isMet && progress.completed === progress.target && Storage.getData(STORAGE_KEYS.PREFERENCES, {}).goalSound !== false) Utils.playGoalSound();
-        }
       }
       Utils.showToast(
         interruptionSaved
@@ -441,8 +437,30 @@ const Timer = {
       }
       Utils.showToast(`Focus session complete · ${durationMins} minutes`, 'success');
 
+      // Update the 🔥 streak counter in the top bar straight away
+      if (window.App?.refreshStreakPill) App.refreshStreakPill();
+
+      // Daily goal chime: only on the session that reaches the goal
+      const prefs = this.getDurationPreferences();
+      const progress = window.Goals ? Goals.getTodayProgress() : null;
+      if (progress && progress.target > 0 && progress.completed === progress.target && prefs.goalSound !== false) {
+        setTimeout(() => Utils.playGoalSound(), 900);
+        Utils.showToast(`Daily goal reached · ${progress.completed} of ${progress.target} sessions`, 'success');
+      }
+
       this.updateDisplay();
       this.updateControls();
+
+      // S07: switch to a break automatically (every 4th session today gets the long break)
+      if (prefs.autoStartBreaks !== false) {
+        const longBreak = progress && progress.completed > 0 && progress.completed % 4 === 0;
+        setTimeout(() => {
+          if (this.status !== 'complete') return; // the student already moved on
+          this.mode = longBreak ? 'long-break' : 'break';
+          document.querySelectorAll('.reactor-mode-btn').forEach(button => button.classList.toggle('active', button.dataset.mode === this.mode));
+          this.startBreak();
+        }, 2500);
+      }
     } else {
       // Break complete
       Storage.deleteActiveTimer();
@@ -853,3 +871,6 @@ const Timer = {
     }
   }
 };
+
+// Expose on window: other scripts check window.Timer, and a top-level const is never a window property.
+window.Timer = Timer;

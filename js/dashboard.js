@@ -17,7 +17,8 @@ const Dashboard = {
     
     // Render HTML5 Canvas Chart
     setTimeout(() => {
-      if (window.Insights) {
+      // Insights is declared with const, so it is never a window property: check the name itself.
+      if (typeof Insights !== 'undefined') {
         Insights.renderWeeklyBarChart('dashboardWeeklyChart');
       }
     }, 100);
@@ -152,9 +153,9 @@ const Dashboard = {
       const color = typeof c.color === 'string' && /^#[\da-f]{6}$/i.test(c.color) ? c.color : '#244333';
       return `
         <div class="course-item-pill">
-          <span class="course-color-dot" style="background-color: ${color}"></span>
+          <span class="course-color-dot" style="background-color: ${Utils.visibleAccent(color)}"></span>
           <span style="font-weight: 500;">${this.escapeText(c.name)}</span>
-          <span style="color: var(--text-muted); font-size: 0.75rem;">(${this.escapeText(c.code)})</span>
+          ${c.code ? `<span style="color: var(--text-muted); font-size: 0.75rem;">(${this.escapeText(c.code)})</span>` : ''}
         </div>
       `;
     }).join('');

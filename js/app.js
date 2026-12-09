@@ -75,7 +75,11 @@ const App = {
       }
     }
 
-    // Topbar streak pill
+    this.refreshStreakPill();
+  },
+
+  // Topbar streak pill (also called by the timer after a session completes)
+  refreshStreakPill() {
     const topStreakCount = document.getElementById('topbarStreakCount');
     if (topStreakCount && window.Streaks) {
       const streak = Streaks.calculate();
@@ -218,3 +222,6 @@ const App = {
 document.addEventListener('DOMContentLoaded', () => {
   App.init();
 });
+
+// Expose on window: the timer refreshes the topbar streak pill through window.App.
+window.App = App;

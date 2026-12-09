@@ -282,8 +282,8 @@
 
     if (courses.length > 0) {
       select.innerHTML = courses.map(c => `
-        <option value="${c.id}" ${c.id === preselectedCourseId ? 'selected' : ''}>
-          ${c.icon || '📚'} ${c.name} (${c.code})
+        <option value="${Utils.escapeHtml(c.id)}" ${c.id === preselectedCourseId ? 'selected' : ''}>
+          ${Utils.escapeHtml(c.icon || '📚')} ${Utils.escapeHtml(c.name)}${c.code ? ` (${Utils.escapeHtml(c.code)})` : ''}
         </option>
       `).join('');
     } else {

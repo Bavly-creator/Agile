@@ -40,7 +40,8 @@ const Auth = {
 
   async redirectIfAuth() {
     const user = Storage.getCurrentUser();
-    if (user?.isGuest) { window.location.replace('dashboard.html'); return; }
+    // Guests stay on the sign-in and register pages: that is how they turn their guest
+    // workspace into an account (their data moves over in migrateGuestData).
     if (user && !user.isGuest) {
       const result = await this.request('/me', { method: 'GET' });
       if (result.success && result.user) {
@@ -132,15 +133,19 @@ const Auth = {
         if (records === null) return;
         if (!Array.isArray(records)) throw new Error(`Guest data in ${key} has an invalid format.`);
         let changed = false;
+        // Groups have no userId: they belong to the guest through creatorId and the members list.
+        const ownsRecord = record => record && (record.userId === guest.id || record.creatorId === guest.id ||
+          (Array.isArray(record.members) && record.members.some(member => member?.id === guest.id)));
         const migrated = records.map(record => {
-          if (record?.userId !== guest.id) return record;
+          if (!ownsRecord(record)) return record;
           changed = true;
           return {
             ...record,
-            userId: targetUser.id,
+            ...(record.userId === guest.id ? { userId: targetUser.id } : {}),
+            ...(record.creatorId === guest.id ? { creatorId: targetUser.id } : {}),
             ...(Array.isArray(record.members) ? {
-              members: record.members.map(member => member.id === guest.id
-                ? { ...member, id: targetUser.id, name: targetUser.name, role: 'Team Lead / Creator' }
+              members: record.members.map(member => member?.id === guest.id
+                ? { ...member, id: targetUser.id, name: targetUser.name }
                 : member)
             } : {})
           };
@@ -201,7 +206,18 @@ const Auth = {
 
     // ── 2. Express server ───────────────────────────────────────────────────
     const serverResult = await this.request('/register', { method: 'POST', body: JSON.stringify({ email: cleanEmail, password }) });
-    if (serverResult.success) return serverResult;
+    if (serverResult.success) {
+      // Server accounts that need no email check are signed in straight away: keep the guest's data too.
+      if (serverResult.user && serverResult.needsVerification === false) {
+        if (!this.migrateGuestData(serverResult.user)) {
+          return { success: false, message: 'Your account was created, but your guest study data could not be transferred. Sign in again to retry the transfer.' };
+        }
+        if (!Storage.setCurrentUser(serverResult.user)) {
+          return { success: false, message: 'Your account was created, but this browser could not save the sign-in session. Please sign in again.' };
+        }
+      }
+      return serverResult;
+    }
     if (!serverResult.message?.includes('unavailable')) return serverResult;
 
     // ── 3. Local demo fallback ───────────────────────────────────────────────
@@ -253,17 +269,8 @@ const Auth = {
     // ── 2. Express server ───────────────────────────────────────────────────
     const serverResult = await this.request('/login', { method: 'POST', body: JSON.stringify({ email: cleanEmail, password }) });
     if (serverResult.success && serverResult.user) {
-      const previous = Storage.getCurrentUser();
-      if (previous?.isGuest) {
-        [STORAGE_KEYS.COURSES, STORAGE_KEYS.SESSIONS, STORAGE_KEYS.GROUPS, STORAGE_KEYS.BADGES, STORAGE_KEYS.DISTRACTIONS, STORAGE_KEYS.TASKS, STORAGE_KEYS.PLANNER_EVENTS, STORAGE_KEYS.NOTES, STORAGE_KEYS.EXAMS].forEach(key => {
-          const records = Storage.getData(key, []);
-          if (!Array.isArray(records)) return;
-          Storage.saveData(key, records.map(record => record.userId === previous.id ? { ...record, userId: serverResult.user.id, ...(Array.isArray(record.members) ? { members: record.members.map(member => member.id === previous.id ? { ...member, id: serverResult.user.id, name: serverResult.user.name, role: 'Team Lead / Creator' } : member) } : {}) } : record));
-        });
-        const goals = Storage.getData(STORAGE_KEYS.GOALS, {});
-        if (goals[previous.id]) { goals[serverResult.user.id] = goals[previous.id]; delete goals[previous.id]; Storage.saveData(STORAGE_KEYS.GOALS, goals); }
-        const availability = Storage.getData(STORAGE_KEYS.STUDY_AVAILABILITY, {});
-        if (availability[previous.id]) { availability[serverResult.user.id] = availability[previous.id]; delete availability[previous.id]; Storage.saveData(STORAGE_KEYS.STUDY_AVAILABILITY, availability); }
+      if (!this.migrateGuestData(serverResult.user)) {
+        return { success: false, message: 'You signed in, but your guest study data could not be transferred. Sign in again to retry the transfer.' };
       }
       if (!Storage.setCurrentUser(serverResult.user)) {
         return { success: false, message: 'You signed in, but this browser could not save the sign-in session. Check available storage and try again.' };
@@ -285,38 +292,16 @@ const Auth = {
         ? await Storage.verifyPassword(password, localUser)
         : false;
       if (!demoPasswordIsValid && !storedPasswordIsValid) {
-        return { success: false, message: 'Invalid password. Try again or use StudyHard123!' };
+        // Only the built-in demo accounts use the shared demo password; never hint it for a real account.
+        return {
+          success: false,
+          message: localUser.demoAccount
+            ? 'Invalid password. Demo accounts use StudyHard123!'
+            : 'Incorrect password. Try again, or reset it with "Forgot?".'
+        };
       }
-      const previous = Storage.getCurrentUser();
-      if (previous?.isGuest) {
-        const collectionKeys = [STORAGE_KEYS.COURSES, STORAGE_KEYS.SESSIONS, STORAGE_KEYS.GROUPS, STORAGE_KEYS.BADGES, STORAGE_KEYS.DISTRACTIONS, STORAGE_KEYS.TASKS, STORAGE_KEYS.PLANNER_EVENTS, STORAGE_KEYS.NOTES, STORAGE_KEYS.EXAMS];
-        collectionKeys.forEach(key => {
-          const records = Storage.getData(key, []);
-          if (!Array.isArray(records)) return;
-          Storage.saveData(key, records.map(record => record.userId === previous.id
-            ? {
-                ...record,
-                userId: localUser.id,
-                ...(Array.isArray(record.members) ? {
-                  members: record.members.map(member => member.id === previous.id
-                    ? { ...member, id: localUser.id, name: localUser.name, role: 'Team Lead / Creator' }
-                    : member)
-                } : {})
-              }
-            : record));
-        });
-        const goals = Storage.getData(STORAGE_KEYS.GOALS, {});
-        if (goals[previous.id] && !goals[localUser.id]) {
-          goals[localUser.id] = goals[previous.id];
-          delete goals[previous.id];
-          Storage.saveData(STORAGE_KEYS.GOALS, goals);
-        }
-        const availability = Storage.getData(STORAGE_KEYS.STUDY_AVAILABILITY, {});
-        if (availability[previous.id] && !availability[localUser.id]) {
-          availability[localUser.id] = availability[previous.id];
-          delete availability[previous.id];
-          Storage.saveData(STORAGE_KEYS.STUDY_AVAILABILITY, availability);
-        }
+      if (!this.migrateGuestData(localUser)) {
+        return { success: false, message: 'Your guest study data could not be transferred. Sign in again to retry the transfer.' };
       }
       const safeUser = { id: localUser.id, email: localUser.email, name: localUser.name, role: localUser.role || 'Student', avatar: localUser.avatar || 'ST' };
       if (!Storage.setCurrentUser(safeUser)) {

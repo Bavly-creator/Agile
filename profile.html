@@ -159,11 +159,11 @@
               </div>
               <div>
                 <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Active Streak</span>
-                <div id="profActiveStreak" style="font-size: 1.4rem; font-weight: 700; color: var(--accent-amber);">0 Days</div>
+                <div id="profActiveStreak" style="font-size: 1.4rem; font-weight: 700; color: var(--ink-amber);">0 Days</div>
               </div>
               <div>
                 <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Badges Won</span>
-                <div id="profBadgesCount" style="font-size: 1.4rem; font-weight: 700; color: var(--accent-mint);">0</div>
+                <div id="profBadgesCount" style="font-size: 1.4rem; font-weight: 700; color: var(--ink-sage);">0</div>
               </div>
             </div>
           </div>
@@ -213,34 +213,13 @@
       const badges = Badges.getAll().filter(b => b.unlocked);
 
       document.getElementById('profTotalTime').textContent = Utils.formatMinutes(summary.totalCompletedMinutes);
-      document.getElementById('profActiveStreak').textContent = `${streak.currentStreak} Days`;
+      document.getElementById('profActiveStreak').textContent = `${streak.currentStreak} ${streak.currentStreak === 1 ? 'Day' : 'Days'}`;
       document.getElementById('profBadgesCount').textContent = badges.length;
     }
 
-    // Export JSON
+    // Export JSON: only this account's data (shared with the Settings export)
     document.getElementById('btnExportJSON').addEventListener('click', () => {
-      const account = Storage.getCurrentUser();
-      const dump = {
-        exportedAt: new Date().toISOString(),
-        courses: Storage.getUserItems(STORAGE_KEYS.COURSES),
-        sessions: Storage.getUserItems(STORAGE_KEYS.SESSIONS),
-        tasks: Storage.getUserItems(STORAGE_KEYS.TASKS),
-        plannerEvents: Storage.getUserItems(STORAGE_KEYS.PLANNER_EVENTS),
-        exams: Storage.getUserItems(STORAGE_KEYS.EXAMS),
-        notes: Storage.getUserItems(STORAGE_KEYS.NOTES),
-        groups: Storage.getData(STORAGE_KEYS.GROUPS, []).filter(group => group.members?.some(member => member.id === account?.id)),
-        goals: Storage.getData(STORAGE_KEYS.GOALS, {})[account?.id] || {},
-        preferences: Storage.getData(STORAGE_KEYS.PREFERENCES, {}),
-        availability: Storage.getData(STORAGE_KEYS.STUDY_AVAILABILITY, {})[account?.id] || {}
-      };
-
-      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `focuspulse_backup_${Utils.getLocalDateString()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      Storage.downloadUserData(`focuspulse_backup_${Utils.getLocalDateString()}.json`);
       Utils.showToast('Backup JSON downloaded successfully!', 'success');
     });
   </script>

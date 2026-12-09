@@ -358,6 +358,9 @@
   font: 700 0.95rem var(--font-sans);
   margin-bottom: 1rem;
 }
+[data-theme="dark"] .auth-card .auth-mark {
+  color: #19231C;
+}
 .auth-title {
   font: 400 2.05rem/1.12 'DM Serif Display', Georgia, serif;
   color: var(--color-text);

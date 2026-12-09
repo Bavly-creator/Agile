@@ -1,12 +1,20 @@
-
+# Dependencies
 node_modules/
-coverage/
-server/node_modules/
-server/data/
+**/node_modules/
 
+# Test and build output
+coverage/
+dist/
+build/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
+# Server data
+server/data/
+
+# OS files
 .DS_Store
 Thumbs.db

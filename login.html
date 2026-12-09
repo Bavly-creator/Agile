@@ -379,8 +379,14 @@
       registerError.textContent = result.message;
 
       if (result.success) {
-        sessionStorage.setItem('fp_pending_email', email);
-        location.href = 'verify-email.html?pending=1';
+        // Local accounts need no email check; only send real-service accounts to verification.
+        if (result.needsVerification === false) {
+          sessionStorage.removeItem('fp_pending_email');
+          location.href = 'dashboard.html';
+        } else {
+          sessionStorage.setItem('fp_pending_email', email);
+          location.href = 'verify-email.html?pending=1';
+        }
         return;
       }
 
