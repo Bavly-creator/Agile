@@ -27,8 +27,6 @@ The checks marked owner-reported are based on the team's reported smoke test, no
 
 ## 2. Engineering and automated quality
 
-<badge>Verified on main</badge>
-
 Latest main CI: [Run #38 — successful](https://github.com/Bavly-creator/Agile/actions/runs/48410387412)
 
 Run #38 checked out commit `5253760f021091c81ad35b5966cd24c88c6a55e0` and completed the following successfully:
