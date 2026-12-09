@@ -1,92 +1,114 @@
 # FocusPulse — Sprint 4 Retrospective
 
-**Status:** Prepared discussion draft based on the project evidence available in the repository and Jira review. This is not a record of a meeting that has already taken place. The team must discuss, correct, and approve the observations and action items below before treating them as agreed retrospective minutes.
+**Status:** Evidence-based retrospective preparation using actual Jira sprint metadata and repository/CI evidence. The available records do not contain an actual retrospective meeting, attendance, team discussion, or agreed retrospective decisions. This document therefore records the facts and analysis that the team can discuss; it does not pretend that a meeting has already happened.
 
-## Sprint information
+## 1. Sprint 4 record from Jira
 
-- **Sprint:** Sprint 4
-- **Sprint dates:** Confirm from Jira sprint details before submission.
-- **Sprint goal:** Confirm the exact goal recorded at Sprint Planning.
-- **Facilitator:** Nicole Aziz (proposed; Scrum Master role)
-- **Participants:** Bavly Romany, Nicole Aziz, Mina Ehab, David Alber, and David Gerges (confirm actual attendance).
-- **Project:** FocusPulse — Team 7
-
-## Evidence reviewed before the discussion
-
-- Jira project AP was previously reviewed with 5 Epics and 19 Stories; all 24 issues were marked Done at the time of review.
-- All four AP board sprints (Sprint 1–4) were previously checked as Closed.
-- The main branch CI run #38 passed: 5 Jest suites / 52 tests, 9 Gherkin scenarios / 28 steps, and 100% statement/function/line coverage with 94.61% branch coverage.
-- FocusPulse v1.0 was published from tag `v1.0`, targeting commit `5253760`.
-- The application is deployed at https://agile.up.railway.app/.
-
-These are project facts, not proof of how the team felt or what was discussed during the sprint.
-
-## Discussion theme 1 — What went well?
-
-The team should validate these evidence-based candidate positives:
-
-1. **The team reached a release-ready integration point.** The main branch has a successful CI run and a published v1.0 release.
-2. **Automated quality checks are part of the delivery workflow.** The repository has linting, unit tests with coverage, and Gherkin scenarios in GitHub Actions.
-3. **The backlog reached a closed state.** The reviewed Jira snapshot showed all 24 issues Done and all four board sprints Closed.
-4. **The project has a public demonstration environment.** The application is available on Railway, which gives the team a shared target for evaluation.
-
-For each point, discuss what team behavior helped achieve it and whether the result was sustainable.
-
-## Discussion theme 2 — What was difficult or could improve?
-
-These are candidate improvement areas to discuss, not claims that a specific incident occurred:
-
-1. **Final evidence can become fragmented.** Repository documentation, CI links, Jira records, deployment checks, and coursework folders need one clear source of truth.
-2. **A closed sprint does not automatically provide a useful sprint review.** Sprint dates, goals, actual outcomes, and retrospective actions should be recorded while the sprint is active.
-3. **A successful CI run does not replace live user-journey testing.** The team should schedule a short production smoke test before a presentation.
-4. **Contribution evidence needs clear integration.** Each member should be able to point to their story, code, test, and merged contribution. A commit or co-author line alone may not explain the full contribution.
-5. **External feedback should be collected early.** A prepared feedback form is useful only when real participants complete the tasks and the team records the results.
-
-The team should add any actual blockers, disagreements, workload issues, or unexpected events that members experienced. Do not attribute these to a teammate without their confirmation.
-
-## Discussion theme 3 — What should we improve?
-
-Proposed improvements for team agreement:
-
-- Keep Jira sprint goals, dates, and scope current during the sprint.
-- Hold a short review and retrospective before closing each sprint.
-- Use the Definition of Done consistently before moving stories to Done.
-- Keep test output, deployment checks, and screenshots linked from the relevant documentation.
-- Test the deployed application using a repeatable checklist before each formal demo.
-- Review AI-assisted output as a team and record what was accepted, changed, or rejected.
-
-## Proposed action items
-
-These are recommendations for the team to assign during the discussion; they are not already-agreed commitments.
-
-| Proposed action | Suggested owner | Suggested timing | Completion evidence |
-|---|---|---|---|
-| Approve or amend the Definition of Done | Whole team; Nicole facilitates | Before final submission | Agreement recorded in `definition-of-done.md` |
-| Run the final production smoke test | Bavly coordinates; team members test assigned flows | Before presentation | Date, browser/device, flows, and actual outcomes recorded |
-| Complete at least three real user-feedback sessions if required | Team to assign a moderator and note taker | Before final evaluation | Completed anonymous session records in `user-feedback.md` |
-| Rehearse the 10-minute presentation | Nicole coordinates all speakers | Before presentation | Rehearsal date and final duration recorded in `demo-script.md` |
-| Check that every member can explain their contribution | Each member; Scrum Master coordinates | Before Q&A | Each member identifies a story, code change, and test |
-| Keep final evidence links in one place | Bavly as documentation coordinator | Before submission | Evaluation checklist reviewed and links verified |
-
-## Team discussion record
-
-Complete during or immediately after the actual meeting.
-
-| Question | Team decision / notes |
+| Field | Actual Jira value |
 |---|---|
-| Which candidate positives reflect our real experience? | |
-| What was the biggest difficulty in Sprint 4? | |
-| What should we stop doing? | |
-| What should we start doing? | |
-| What should we continue doing? | |
-| Which proposed actions did the team accept, change, or reject? | |
+| Sprint name | AP Sprint 4 |
+| Sprint ID | 38 |
+| Board | AP board (ID 2) |
+| State | Closed |
+| Planned start | 3 December 2026, 07:00 UTC |
+| Planned end | 9 December 2026, 16:00 UTC |
+| Actual Jira completion/closure timestamp | 9 December 2026, 20:26:31 UTC |
+| Goal | Study groups: a student can join a group with an invite code, see the group's weekly focus total and track a weekly group challenge; the app is deployed and tagged v1.0. |
 
-## Sign-off
+The planned end and actual closure differ by approximately 4 hours and 26 minutes. Jira records the closure time; it does not explain why the sprint was closed at that time.
 
-- **Discussion date:**
-- **Attendees:**
+## 2. Sprint 4 committed issues and actual Jira status
+
+Jira's Sprint 4 data contains four issues. All four were Done when checked.
+
+| Issue | Story | Assignee | Jira status |
+|---|---|---|---|
+| AP-16 | S11 Create study group | David Gerges | Done |
+| AP-17 | S12 Join group with code | Bavly Romany | Done |
+| AP-18 | S13 Group weekly total | David Gerges | Done |
+| AP-19 | S14 Weekly group challenge | Bavly Romany | Done |
+
+**Sprint 4 Jira completion snapshot:** 4 total issues, 4 Done, 0 In Progress, 0 To Do, 0 unassigned, 0 overdue, 0 at-risk; 100% of the issues assigned to this sprint were Done.
+
+This is a Jira status snapshot, not an independently rerun acceptance test of all four features.
+
+## 3. Release and engineering outcome
+
+- FocusPulse v1.0 is published from tag `v1.0`, targeting main commit `5253760f021091c81ad35b5966cd24c88c6a55e0`.
+- The application is deployed at https://agile.up.railway.app/.
+- GitHub Actions Run #38 for that main commit completed successfully.
+- Run #38: 5 Jest suites and 52 unit tests passed; statement, function, and line coverage were 100%; branch coverage was 94.61%; 9 Gherkin scenarios and 28 steps passed; lint passed.
+
+These are measurable project outcomes. They do not establish team satisfaction, communication quality, or that the retrospective took place.
+
+## 4. Actual observations from the Jira project history
+
+### 4.1 Sprint scope was focused and reached Done
+
+Sprint 4's goal and four assigned stories are aligned around study groups: create a group, join by code, see the group weekly total, and complete a weekly challenge. All four are Done in Jira. This is a positive delivery result for the recorded sprint scope.
+
+### 4.2 Five completed stories are outside the four sprint records
+
+The project has 19 Stories, but only 14 are assigned across the four sprint records (4 + 3 + 3 + 4). The following five are Done but are not assigned to any of those sprints in the board data:
+
+- AP-20 — S15 Reset password (Nicole Aziz)
+- AP-21 — S16 Time zone and midnight (Mina Ehab)
+- AP-22 — S17 Weekly chart (David Alber)
+- AP-23 — S18 Badges (David Gerges)
+- AP-24 — S19 Distraction notes (Bavly Romany)
+
+This does not mean the stories are incomplete. It means Jira's sprint reporting does not attribute them to a sprint. The team should explain whether these were added after sprint planning, completed outside a sprint, or simply left without sprint assignment. The available issue data does not establish which explanation is correct.
+
+### 4.3 Sprint closure timestamps are clustered
+
+Jira records all four sprints as closed on 9 December 2026 within seconds of one another (20:26:22–20:26:31 UTC), although their planned end dates range from 18 November through 9 December. This suggests the sprint records were closed together during final cleanup rather than at each planned end date. The timestamps alone do not tell us who made the decision or why.
+
+### 4.4 Final quality evidence is strong, but test coverage has a boundary
+
+The main CI workflow passed all its configured checks and reports 100% statement/function/line coverage and 94.61% branch coverage. The Product Owner also reported a production smoke test on 9 December in which registration, login, dashboard access, adding a task, and marking it Complete worked. The smoke test did not cover every Sprint 4 group interaction, nor does code coverage prove all deployed user journeys work.
+
+## 5. Retrospective discussion — evidence-based prompts
+
+These are conclusions supported by records and questions for the team, not statements about unrecorded feelings.
+
+| Area | Evidence-based observation | Question for the team |
+|---|---|---|
+| Delivery | AP-16–AP-19 all Done; Sprint 4 shows 4/4 Done | What helped complete the four group stories? |
+| Release | v1.0 published and deployed; main CI Run #38 passed | Which release steps should become the standard checklist? |
+| Sprint planning/reporting | AP-20–AP-24 are Done but not assigned to a sprint | Why were these five stories outside the sprint records, and how can we prevent unclear sprint attribution? |
+| Sprint administration | All four sprint closures were recorded together on 9 Dec | Should sprint closure happen at each planned end, with review/retro recorded first? |
+| Verification | Owner smoke test covered five basic account/task actions; CI covered automated tests | Which production user journeys need a repeatable manual smoke test? |
+
+## 6. Proposed improvement actions for team approval
+
+These actions are recommendations based on the evidence above. They are not recorded as accepted by the team yet.
+
+| Proposed action | Suggested owner | Due point | Definition of completion |
+|---|---|---|---|
+| Assign every story to the sprint in which the team actually plans and completes it, or explicitly document why it is outside a sprint | Nicole Aziz (Scrum Master) | At the next planning/review cycle | Jira sprint membership matches the team's actual plan |
+| Close each sprint after its review and retrospective, not as a batch at final cleanup | Nicole Aziz (Scrum Master) | Every sprint | Sprint goal, outcome, and retro notes are recorded before closure |
+| Keep the DoD checklist linked to Jira story acceptance | Bavly Romany (Product Owner) + team | Before marking stories Done | Team-approved DoD is used consistently |
+| Run and record a production smoke test for each core journey before release | Bavly coordinates; each feature owner checks their flow | Before next release | Date, environment, flows, and actual outcomes recorded |
+| Collect independent student usability feedback early enough to act on it | Team to assign moderator and note taker | Before next evaluation/release | Completed anonymous sessions and prioritized findings |
+| Keep automated test/coverage evidence linked from release documentation | Team; developer responsible for CI | Every release | CI run and measured output linked in release notes |
+
+## 7. What the team must add after the actual retrospective
+
+- **Meeting date and time:**
+- **Actual attendees:**
 - **Facilitator:**
-- **Notes confirmed by:**
-- **Next follow-up / owner:**
+- **What the team agreed went well:**
+- **What the team agreed was difficult:**
+- **What the team decided to stop:**
+- **What the team decided to start:**
+- **What the team decided to continue:**
+- **Actions accepted, changed, or rejected:**
+- **Action owners and due dates:**
+- **Person confirming these notes:**
 
-**Important:** Do not fill the sign-off from memory as if a meeting happened. Record the actual discussion and decisions.
+## 8. Sign-off
+
+No retrospective meeting sign-off is recorded in the available project evidence. Complete this section only after the team actually meets and confirms the notes.
+
+**Evidence reviewed:** Jira AP board sprint metadata and issue assignments; GitHub Actions Run #38; FocusPulse v1.0 release; Product Owner-reported production smoke test.  
+**Last evidence update:** 10 December 2026.
