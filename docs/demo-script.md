@@ -1,6 +1,6 @@
 # FocusPulse — 10-Minute Evaluation Demo Runbook
 
-**Purpose:** A timed, repeatable route for presenting the deployed application and the engineering evidence. This is a runbook; it is not a claim that the final rehearsal has already happened.
+**Purpose:** A timed presentation plan based on the actual Jira story assignments and verified engineering evidence. Speaker assignments below are recommendations aligned to Jira ownership; the team should confirm each speaker can explain and demonstrate the feature before presenting.
 
 - **Application:** https://agile.up.railway.app/
 - **Repository:** https://github.com/Bavly-creator/Agile
@@ -8,79 +8,94 @@
 - **Release:** https://github.com/Bavly-creator/Agile/releases/tag/v1.0
 - **Latest CI:** https://github.com/Bavly-creator/Agile/actions/runs/48410387412
 
-## 1. Before the presentation
+## 1. Actual project snapshot to introduce
 
-- Use a clean browser profile or a dedicated test account.
-- Never display a real password, private email, personal study data, or API key.
-- Confirm the Railway site loads and the test account can sign in.
-- Prepare a small amount of disposable demo data: one course and a few tasks.
-- Close unrelated tabs and keep the CI run, Jira board, and GitHub release ready.
-- Check that each speaker can explain the feature they present.
-- If a feature fails, explain the limitation and move to the next section. Do not pretend it worked.
+FocusPulse is a student study workspace. The Jira AP project contains 5 Epics and 19 Stories; all 24 issues were Done in the 10 December 2026 review. The board contains four closed sprints. The v1.0 release is published and targets main commit `5253760`.
 
-## 2. Run of show
+The Jira sprint goals show the delivery progression:
 
-| Time | Suggested speaker | Section | Actions and talking points |
+1. Sprint 1: account access, courses, and daily goals.
+2. Sprint 2: Pomodoro focus sessions and breaks.
+3. Sprint 3: focus log and streak tracking.
+4. Sprint 4: study groups, invite-code joining, group totals, and weekly challenges.
+
+Five Done stories (reset password, time zone/midnight, weekly chart, badges, distraction notes) are not assigned to any of the four sprint records. If asked, explain this accurately rather than implying all 19 stories were included in sprint burndown.
+
+## 2. Before the presentation
+
+- Open the production URL on the actual presentation device.
+- Use a dedicated test account or guest access where available.
+- Do not show real passwords, private student records, or API keys.
+- Prepare disposable demo data only if the relevant flow has been tested.
+- Keep the Jira board, CI Run #38, and v1.0 release open in separate tabs.
+- Each speaker should explain the story they own and its acceptance criteria.
+- Do not claim an untested feature works; if a route fails, explain it honestly and move on.
+
+## 3. Run of show
+
+| Time | Suggested speaker (Jira ownership) | Section | Demonstration / explanation |
 |---|---|---|---|
-| 0:00–0:45 | Nicole Aziz | Opening | Introduce FocusPulse as a student study workspace. Explain the problem: keeping courses, tasks, and study habits organized. |
-| 0:45–2:15 | Bavly Romany | Account and dashboard | Show sign-in/guest entry as available, then dashboard. Explain the main information a student sees. |
-| 2:15–3:30 | Bavly Romany | Courses and goals | Add or open a course, show a daily goal/planning flow if it is available in the deployed build. Explain how it supports planning. |
-| 3:30–5:00 | Nicole Aziz | Focus timer | Start a focus session. Show the controls that are confirmed in the current build. Explain the difference between a completed and interrupted session only if verified. |
-| 5:00–6:15 | Mina Ehab | History and progress | Open session history, progress, and streak views. Explain what the displayed values represent. |
-| 6:15–7:30 | David Alber | Insights | Show the available insights/weekly chart and explain the source of its displayed data. Do not invent sample metrics. |
-| 7:30–8:30 | David Gerges | Groups and motivation | Show study groups, challenges, or badges only if these routes are working on the deployed version. |
-| 8:30–9:30 | Nicole Aziz | Agile and engineering evidence | Show Jira completion and the successful main CI run. Explain tests and coverage accurately. |
-| 9:30–10:00 | All / Nicole | Closing | Summarize the value, mention one honest limitation, and invite questions. |
+| 0:00–0:45 | Nicole Aziz (Scrum Master) | Introduction | Explain the student organization problem and FocusPulse's goal. |
+| 0:45–2:00 | Bavly Romany (AP-6; Product Owner) | Account and task flow | Show registration/login, dashboard, adding a task, and marking it Complete. These five actions were reported as passed in the 9 Dec owner smoke test. |
+| 2:00–3:15 | Mina Ehab (AP-7, AP-9, AP-11, AP-21) | Courses and focus behavior | Explain course management and interrupted-session behavior. Demonstrate only after a fresh check. |
+| 3:15–4:30 | Nicole Aziz (AP-8, AP-10, AP-12, AP-20) | Timer and daily goal | Show the focus timer and daily goal. Confirm timer completion/cancel behavior on production before claiming it. |
+| 4:30–5:45 | David Alber (AP-13, AP-14, AP-15, AP-22) | Focus log and progress | Explain daily course log, streak reset, logout, and weekly chart. |
+| 5:45–7:00 | David Gerges (AP-16, AP-18, AP-23) | Study groups and badges | Show group creation, weekly group total, and badges if verified on production. |
+| 7:00–8:00 | Bavly Romany (AP-17, AP-19, AP-24) | Joining and group challenge | Show joining by invite code and weekly group challenge if verified. |
+| 8:00–9:15 | Nicole Aziz + team | Agile evidence | Show Jira sprint goals/statuses, then the actual CI results and release. Mention the five Done stories outside sprint assignment if discussing sprint metrics. |
+| 9:15–10:00 | All / Nicole | Close and Q&A | Summarize value, state one limitation honestly, and invite questions. |
 
-**Speaker assignments are suggestions based on the team's roles and prior planning. Confirm them with the team before the demo.** A speaker may hand a section to the teammate who actually implemented and understands it.
+## 4. Verified live smoke-test scope
 
-## 3. Engineering evidence to show
+On 9 December 2026, the Product Owner reported these production actions passed:
 
-Open [GitHub Actions Run #38](https://github.com/Bavly-creator/Agile/actions/runs/48410387412). The run checked commit `5253760` and completed successfully:
+- Registration.
+- Login.
+- Dashboard access.
+- Add a task.
+- Mark a task Complete.
+
+This is an internal smoke-test report, not an independent user study. Do not extend this claim to timer, course, group, chart, badge, or persistence flows without running those checks.
+
+## 5. Engineering evidence to show
+
+Open [GitHub Actions Run #38](https://github.com/Bavly-creator/Agile/actions/runs/48410387412). It checked main commit `5253760` and completed successfully:
 
 - ESLint passed.
-- 5 Jest suites passed; 52 unit tests passed.
-- Statement, function, and line coverage: 100%.
+- 5 Jest suites and 52 unit tests passed.
+- Statement coverage: 100%.
+- Function coverage: 100%.
+- Line coverage: 100%.
 - Branch coverage: 94.61%.
 - 9 Gherkin scenarios and 28 steps passed.
-- Coverage report artifact uploaded.
+- Coverage artifact uploaded.
 
-Explain that coverage is a measure of the tested code paths, not proof that every user journey or production integration is flawless.
+Explain that coverage measures exercised code, not every possible browser journey or production integration.
 
-## 4. Suggested product explanation
+## 6. Rehearsal checklist
 
-> FocusPulse brings a student's study organization into one workspace. The application combines academic planning and tasks with focus sessions and progress views. The goal is to make it easier to decide what to study, stay focused, and review progress.
-
-Use only the features that are visible and working in the deployed build. The README describes the project as a vanilla HTML/CSS/JavaScript frontend with a Node.js/Express server.
-
-## 5. Rehearsal sign-off
-
-| Rehearsal check | Result |
+| Check | Actual status |
 |---|---|
-| Live URL opened on presentation device | To be completed |
-| Sign-in / guest path tested | To be completed |
-| Dashboard and task flow tested | To be completed |
-| Course and daily-goal flow tested | To be completed |
-| Timer start, completion, and cancellation tested | To be completed |
-| History, streak, and insights checked | To be completed |
-| Group and badge flow checked, if included | To be completed |
-| CI and Jira tabs ready | To be completed |
-| All speakers have practiced | To be completed |
-| Total time is 10 minutes or less | To be completed |
+| Registration, login, dashboard, add task, mark Complete | Passed in Product Owner-reported smoke test on 9 Dec |
+| Course creation and daily goal | Not included in recorded smoke test; recheck |
+| Timer start, finish, and cancel | Not included in recorded smoke test; recheck |
+| History, streak, weekly chart | Not included in recorded smoke test; recheck |
+| Create/join group, weekly total/challenge, badges | Not included in recorded smoke test; recheck |
+| CI Run #38 | Passed |
+| v1.0 GitHub Release | Published |
+| Full presentation rehearsal | No result recorded yet |
 
-**Rehearsal date:** Record after the team performs it.  
-**Final demo outcome:** Record actual result after rehearsal.
+**Rehearsal date and duration:** Record after the team performs it.
 
-## 6. Questions to prepare for
+## 7. Questions to prepare for
 
-- What problem does FocusPulse solve for students?
-- Who is the target user?
-- How are user stories and acceptance criteria represented in Jira?
-- What does the focus timer record?
-- Which data is stored in browser localStorage, and what does that mean for using another device?
-- What does the automated test suite cover?
-- What is the difference between statement coverage and branch coverage?
-- What did the team learn from Sprint 4, and what would it improve next time?
-- Which parts were assisted by AI, and how did the team review that output?
+- What student problem does FocusPulse address?
+- What are the four sprint goals and how did the product evolve?
+- Why are AP-20 to AP-24 Done but not assigned to the four sprint records?
+- What is the difference between the Jira Done snapshot and a completed acceptance test?
+- What does 94.61% branch coverage mean compared with 100% statement coverage?
+- Which study data is stored in localStorage, and what is the cross-device limitation?
+- What did the team decide in its Sprint 4 retrospective?
+- What genuine student feedback was collected, and what changed because of it?
 
-Each team member should answer from their own understanding and the actual implementation.
+For the last two questions, use the team's actual meeting and participant records. Do not invent retrospective decisions or user quotations.
