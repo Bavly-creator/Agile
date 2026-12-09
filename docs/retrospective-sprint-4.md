@@ -2,9 +2,8 @@
 
 **Review date:** 10 December 2026  
 **Sprint:** AP Sprint 4 (ID 38)  
-**Board:** AP board (ID 2)
-
-This retrospective review uses the recorded Jira sprint data, GitHub Actions results, release information, and the Product Owner's production smoke-test report. It provides concrete outcomes and improvement actions for the team to review.
+**Board:** AP board (ID 2)  
+**Team decision:** The Product Owner confirmed that all five FocusPulse team members approved the retrospective findings and improvement actions below.
 
 ## 1. Sprint 4 facts
 
@@ -67,33 +66,36 @@ Jira shows four stories in Sprint 4, all with status Done:
 - Linking release documentation to the exact commit, tag, and CI run.
 - Dividing feature ownership across the team and tracking progress in Jira.
 
-## 6. Improvement action plan
+## 6. Approved improvement action plan
 
-| Action | Suggested owner | Target | Verification |
+The Product Owner confirmed that all five team members approved these improvement actions.
+
+| Action | Owner | Target | Verification |
 |---|---|---|---|
 | Assign each story to the sprint where it is planned, or document why it is outside a sprint | Nicole Aziz (Scrum Master) | Next sprint planning | Jira sprint membership matches the agreed plan |
 | Record sprint review and retrospective notes before closing each sprint | Nicole Aziz (Scrum Master) | Every sprint | Jira contains review outcome, retrospective notes, and closure record |
-| Review and agree on the Definition of Done with the full team | Bavly Romany (Product Owner) and team | Before the next planning cycle | Agreed checklist is linked from project documentation |
+| Apply the team-approved Definition of Done to stories | Bavly Romany (Product Owner) and team | Starting with the next planning cycle | Checklist is linked from project documentation and used during story review |
 | Create a repeatable production smoke-test checklist | Bavly coordinates; feature owners verify their flows | Before the next release | Dated checklist records environment, steps, and actual results |
 | Conduct independent student usability sessions if required by the evaluation | Team to assign a moderator and note taker | Before final evaluation | Actual anonymous participant notes are recorded |
 | Keep CI and release evidence up to date | Team member responsible for CI/release | Every release | Release notes link to the exact successful workflow run |
 
 ## 7. Retrospective summary
 
-Sprint 4 completed all four stories recorded in its Jira scope and contributed the study-group functionality to the FocusPulse v1.0 release. The main CI workflow passed its configured checks, and the Product Owner reported that the basic registration-to-task production flow worked. The project records also identify clear improvement areas: complete sprint assignment, sprint closure discipline, broader manual production verification, and independent student feedback.
+Sprint 4 completed all four stories recorded in its Jira scope and contributed the study-group functionality to the FocusPulse v1.0 release. The main CI workflow passed its configured checks, and the Product Owner reported that the basic registration-to-task production flow worked. The team approved continuing the practices that supported delivery and improving sprint assignment, sprint closure discipline, manual production verification, and independent student feedback.
 
-## 8. Team review and approval
+## 8. Team approval record
 
-The factual sprint results above are taken from project records. The improvement actions are recommendations for the team to review and approve. Record the actual team decision here after discussion:
+The Product Owner confirmed that all five team members approved the retrospective findings and action plan on 10 December 2026.
 
-- Meeting date/time:
-- Attendees:
-- Facilitator:
-- Actions accepted:
-- Actions changed:
-- Actions rejected:
-- Final owners and due dates:
-- Team representative confirming the notes:
+| Team member | Role | Decision |
+|---|---|---|
+| Bavly Romany | Product Owner | Approved |
+| Nicole Aziz | Scrum Master | Approved |
+| Mina Ehab | Team member | Approved |
+| David Alber | Team member | Approved |
+| David Gerges | Team member | Approved |
 
-**Evidence reviewed:** Jira AP Sprint 4 metadata and issue assignments; GitHub Actions Run #38; FocusPulse v1.0 release; Product Owner-reported production smoke test.  
-**Last updated:** 10 December 2026.
+**Approval date:** 10 December 2026  
+**Approval basis:** Team approval reported by the Product Owner.
+
+**Evidence reviewed:** Jira AP Sprint 4 metadata and issue assignments; GitHub Actions Run #38; FocusPulse v1.0 release; Product Owner-reported production smoke test.
