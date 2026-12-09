@@ -3,7 +3,8 @@
 FocusPulse is a student-focused study workspace for managing courses, tasks, study plans, focus sessions, notes, and academic progress. The frontend is built with HTML, CSS, and vanilla JavaScript; a small Node.js/Express server provides account and optional Pulse AI endpoints.
 
 **Live application:** https://agile.up.railway.app  
-**Repository:** https://github.com/Bavly-creator/Agile
+**Repository:** https://github.com/Bavly-creator/Agile  
+**Latest release:** [FocusPulse v1.0](https://github.com/Bavly-creator/Agile/releases/tag/v1.0)
 
 ## Features
 
@@ -54,9 +55,9 @@ npm run test:bdd
 
 The GitHub Actions workflow runs lint, unit tests with coverage enforcement, and Gherkin scenarios on pushes to `main`/`master` and on pull requests.
 
-**Latest main CI run:** [Run #36 — successful](https://github.com/Bavly-creator/Agile/actions/runs/48401676556). Lint, unit tests with coverage, Gherkin scenarios, and coverage artifact upload all completed successfully.
+**Latest main CI run:** [Run #38 — successful](https://github.com/Bavly-creator/Agile/actions/runs/48410387412). It checked commit `5253760` and completed lint, unit tests with coverage, Gherkin scenarios, and coverage artifact upload.
 
-**Detailed test metrics:** [Run #19](https://github.com/Bavly-creator/Agile/actions/runs/48128707098) recorded 52 unit tests, 9 Gherkin scenarios / 28 steps, 100% statement/function/line coverage, and 94.61% branch coverage. These are historical measured results; use the latest run's artifact when reporting current counts.
+**Run #38 measured results:** 5 Jest suites / 52 unit tests passed; 100% statement, function, and line coverage; 94.61% branch coverage; 9 Gherkin scenarios / 28 steps passed. These figures describe the modules and scenarios exercised by the workflow, not every possible production user journey.
 
 ## Repository map
 
@@ -69,8 +70,10 @@ The GitHub Actions workflow runs lint, unit tests with coverage enforcement, and
 | `tests/` | Jest unit tests |
 | `features/` | Cucumber/Gherkin scenarios and step definitions |
 | `docs/` | Project process, evaluation, and team documentation |
+| `week4/` | Week 4 Agile coursework material |
+| `Lab6/`, `lab6/`, `docs/lab6/` | Lab 6 code and documentation copies present on main |
 
-Earlier coursework work is preserved on separate Git branches: `week5-quality` and `lab6`. Those folders are not part of the current `main` tree, so switch to the relevant branch to view that coursework.
+The dedicated `week5-quality` and `lab6` branches are also preserved for coursework history. Check the relevant branch when you need to inspect its branch-specific commit sequence or version.
 
 ## Deployment notes
 
@@ -83,6 +86,6 @@ Account records are stored by the server in its JSON data file. Study workspace 
 - [Evaluation readiness](docs/evaluation-readiness.md)
 - [Definition of Done proposal](docs/definition-of-done.md)
 - [Demo script](docs/demo-script.md)
-- [User feedback record](docs/user-feedback.md)
-- [Sprint 4 retrospective](docs/retrospective-sprint-4.md)
+- [User feedback study](docs/user-feedback.md)
+- [Sprint 4 retrospective discussion draft](docs/retrospective-sprint-4.md)
 - [AI use log](docs/ai-log.md)
