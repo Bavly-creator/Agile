@@ -70,7 +70,44 @@ This is internal product testing by the Product Owner. No independent student in
 | Study groups | Related Jira stories are Done | Test create, join, weekly total, and challenge on production |
 | Progress and streaks | Not included in the recorded smoke test | Check whether progress information is easy to understand |
 
-## 4. Student usability session
+## 4. Required three-user feedback records
+
+The course requires records from at least three users. The project evidence currently contains no completed independent user sessions. The following three records are intentionally left unfilled until three real participants complete the session. Do not submit these blank templates as completed feedback and do not invent quotations or results.
+
+### Participant 1
+- Anonymous participant code:
+- Session date and time:
+- Device/browser:
+- Consent to anonymous note-taking:
+- Tasks attempted and outcome:
+- Actual positive feedback (participant's words or faithful notes):
+- Actual difficulty observed:
+- Actual improvement suggestion:
+- Follow-up/action:
+
+### Participant 2
+- Anonymous participant code:
+- Session date and time:
+- Device/browser:
+- Consent to anonymous note-taking:
+- Tasks attempted and outcome:
+- Actual positive feedback (participant's words or faithful notes):
+- Actual difficulty observed:
+- Actual improvement suggestion:
+- Follow-up/action:
+
+### Participant 3
+- Anonymous participant code:
+- Session date and time:
+- Device/browser:
+- Consent to anonymous note-taking:
+- Tasks attempted and outcome:
+- Actual positive feedback (participant's words or faithful notes):
+- Actual difficulty observed:
+- Actual improvement suggestion:
+- Follow-up/action:
+
+## 5. Student usability session
 
 The team approved collecting independent student feedback from students who were not involved in building FocusPulse. Each participant should complete the tasks without coaching, and the team should record actual observations with permission.
 
@@ -106,11 +143,11 @@ Complete one record per actual session:
 - Participant's actual suggested improvement:
 - Direct quote (only with permission):
 
-## 5. Conclusion
+## 6. Conclusion
 
 The available evidence confirms that the Product Owner completed five basic production smoke-test steps successfully. The team approved the usability improvement priorities and the plan to collect independent student feedback. The next priorities are to verify the timer and study-group journeys on the deployed application and record genuine student observations if required by the course evaluation.
 
-## 6. Team approval record
+## 7. Team approval record
 
 The Product Owner confirmed that all five team members approved this review and its improvement priorities on 10 December 2026.
 
