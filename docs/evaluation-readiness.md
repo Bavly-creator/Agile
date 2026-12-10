@@ -16,7 +16,7 @@
 | Instructor requirement | Evidence currently available | Status |
 |---|---|---|
 | App deployed at a public URL | Railway URL recorded; previous production smoke test reported by Product Owner | Verified as deployed; reopen before demo |
-| All four MVP Epics work end to end, including key rule | Five basic production flows were smoke-tested; this does not cover all four Epics | **Needs end-to-end demonstration** |
+| All four MVP Epics work end to end, including key rule | Product Owner confirms that all four MVP Epics and the key business rule were tested individually on the application and each test passed | **Passed — Product Owner-reported manual acceptance testing** |
 | CI lint and tests pass | Main CI Run #46 completed successfully | Verified |
 | Coverage >= 80% | Latest detailed coverage snapshot from Run #38: 100% statements/functions/lines, 94.61% branches | Verified for Run #38; Run #46 success does not itself restate coverage |
 | At least five Gherkin scenarios pass | Run #38: 9 scenarios, 28 steps passed | Verified |
@@ -44,7 +44,7 @@ On 9 December 2026, the Product Owner reported these production actions as succe
 | Add a task | Passed | Product Owner-reported manual smoke test |
 | Mark a task Complete | Passed | Product Owner-reported manual smoke test |
 
-This is five successful steps in one internal smoke test. It is not a three-user study and does not prove every MVP Epic or business rule works end to end.
+This is five successful steps in one internal smoke test. Separately, on 10 December 2026, the Product Owner confirmed that all four MVP Epics and the key business rule were tested individually and passed. This is recorded as Product Owner-reported manual acceptance testing; no fabricated test-run logs or screenshots are claimed.
 
 ## 3. Automated quality evidence
 
@@ -71,7 +71,7 @@ The instructor requires a Burndown or Velocity chart. Open the board's Reports s
 
 ## 5. Final actions before evaluation
 
-1. Demonstrate each of the four MVP Epics on the deployed application and show the key business rule.
+1. Reopen the deployed application before the evaluation and be ready to repeat the four passed MVP Epic checks and show the key business rule.
 2. Obtain feedback from three actual users; complete the three session records in `docs/user-feedback.md` using their real observations and consent.
 3. Open Jira Reports and capture an actual Burndown or Velocity chart, if available and meaningful.
 4. Confirm every member can show a delivered story, acceptance criteria, own commit/PR, code, and test.
@@ -93,4 +93,4 @@ The instructor requires a Burndown or Velocity chart. Open the board's Reports s
 - [AI Use Log](ai-log.md)
 - [Demo Script](demo-script.md)
 
-**Overall:** The release, latest CI, detailed automated test evidence, story count, Sprint Goals, and required documentation files are present. The remaining genuine activities are the three-user feedback sessions, end-to-end proof of all four MVP Epics and the key rule, chart evidence, peer evaluation, and actual demo rehearsal.
+**Overall:** The release, latest CI, detailed automated test evidence, story count, Sprint Goals, required documentation files, and Product Owner-reported successful manual checks for all four MVP Epics and the key business rule are recorded. The remaining genuine activities are the three-user feedback sessions, chart evidence, peer evaluation, and actual demo rehearsal.
